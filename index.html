@@ -353,15 +353,28 @@ main :is(#projek,#bidang,#muat,#kenali) h2:after{margin:8px 0 0}
 <details class="phase31"><summary>Bagaimana saya dinilai?</summary><div class="phase2"><div class="steps2"><div><span aria-hidden="true" class="art21" style="background-image:url(ruang21.webp);background-size:548.4848484848485% 1795.0413223140497%;background-position:13.513513513513514% 66.30911750365675%;background-repeat:no-repeat;aspect-ratio:132/121;"></span><b>Rancang</b></div><div><span aria-hidden="true" class="art21" style="background-image:url(ruang21.webp);background-size:548.4848484848485% 1795.0413223140497%;background-position:49.32432432432432% 66.30911750365675%;background-repeat:no-repeat;aspect-ratio:132/121;"></span><b>Laksanakan</b></div><div><span aria-hidden="true" class="art21" style="background-image:url(ruang21.webp);background-size:548.4848484848485% 1795.0413223140497%;background-position:84.79729729729729% 66.30911750365675%;background-repeat:no-repeat;aspect-ratio:132/121;"></span><b>Nilai</b></div></div><details class="pbd21"><summary>Ketahui tentang PBD Projek</summary><p>Dalam TnD, guru menilai pembelajaran anda sepenuhnya melalui Pentaksiran Bilik Darjah Berasaskan Projek (PBD Projek). Guru melihat pengetahuan, kemahiran dan adab yang anda tunjukkan sepanjang projek.</p><ol><li><b>Rancang</b> — Kenal pasti masalah, pilih alat dan susun langkah kerja.</li><li><b>Laksanakan</b> — Hasilkan projek bersama rakan dan rekod proses kerja dengan bimbingan guru.</li><li><b>Nilai</b> — Uji hasil, dapatkan maklum balas dan fikirkan apa yang boleh diperbaiki.</li></ol><p>Kuiz dan lencana Ruang TnD ialah latihan kendiri. Guru menentukan tahap penguasaan anda.</p><a href="https://bpk.moe.gov.my/kurikulum/kp2027/dokumen-kurikulum/sekolah-rendah-1/tingkatan-1/563-teknologi-dan-digital-tingkatan-1/file" target="_blank" rel="noopener">Rujuk DK KPM, halaman 8–9 ↗</a></details></div></details><div id="muat"><h2>Pusat Sumber</h2><div class="links21"><a href="https://www.scribd.com/document/1094592828/Buku-Teks-Teknologi-dan-Digital-Tingkatan-1-2027" target="_blank" rel="noopener"><span aria-hidden="true" class="art21" style="background-image:url(ruang21.webp);background-size:1448% 4826.666666666667%;background-position:5.341246290801187% 91.20827456511519%;background-repeat:no-repeat;aspect-ratio:50/45;"></span>Buku Teks Digital ↗</a><a href="https://bpk.moe.gov.my/kurikulum/kp2027/dokumen-kurikulum/sekolah-rendah-1/tingkatan-1/563-teknologi-dan-digital-tingkatan-1/file" target="_blank" rel="noopener"><span aria-hidden="true" class="art21" style="background-image:url(ruang21.webp);background-size:1508.3333333333333% 4936.363636363636%;background-position:42.603550295857985% 91.16541353383458%;background-repeat:no-repeat;aspect-ratio:48/44;"></span>Dokumen Kurikulum ↗</a><button id="keluarga" onclick="map2()"><span aria-hidden="true" class="art21" style="background-image:url(ruang21.webp);background-size:1392.3076923076924% 4826.666666666667%;background-position:76.48809523809524% 91.20827456511519%;background-repeat:no-repeat;aspect-ratio:52/45;"></span>Ruang Guru →</button></div><p>Buku teks di Scribd mungkin memerlukan akaun. DK ialah Dokumen Kurikulum KPM.</p></div><div class="soon21"><span aria-hidden="true" class="art21" style="background-image:url(ruang21.webp);background-size:397.8021978021978% 2525.5813953488373%;background-position:11.992619926199263% 96.50047938638542%;background-repeat:no-repeat;aspect-ratio:182/86;"></span><div><strong>Akan Datang</strong><br>E-Jurnal Murid · E-Jurnal Guru · Bank Soalan</div></div></main><footer inert class="foot21"><a href="#utama">Ruang TnD</a><div>Dibangunkan oleh Cikgu Ammar<br>Inisiatif pendidikan bebas, bukan portal rasmi KPM.</div><button onclick="about21()">Tentang Kami</button><a href="?intro=1">Ulang pembukaan</a><a href="#muat">Sumber</a><button onclick="feedback21()">Maklum Balas</button><a href="https://ruangtnd.cv/">ruangtnd.cv</a></footer><div id="reader" inert hidden></div>
 <dialog id="box"><button id="close" aria-label="Tutup" onclick="box.close()">×</button><div id="content"></div></dialog>
 <script>
-const mode32=document.getElementById('mode32'),media32=matchMedia('(prefers-reduced-motion: reduce)');
+const mode32=document.getElementById('mode32');
+const motionRules32=[];
+function collectMotion32(rules){
+ for(const rule of rules){
+  if(rule.type!==CSSRule.MEDIA_RULE)continue;
+  const match=rule.conditionText.match(/^\(prefers-reduced-motion:\s*(reduce|no-preference)\)$/);
+  if(match)motionRules32.push([rule,match[1]==='reduce']);
+  else collectMotion32(rule.cssRules);
+ }
+}
+for(const style of document.querySelectorAll('head style,body style')){
+ if(style.sheet)collectMotion32(style.sheet.cssRules);
+}
 function effect32(full){
  document.body.classList.toggle('full32',full);
- mode32.hidden=!media32.matches;
+ for(const [rule,light] of motionRules32)rule.media.mediaText=(light!==full?'all':'not all');
+ mode32.hidden=false;
  mode32.textContent=full?'Gerakan ringan':'Gerakan penuh';
 }
-let full32=false;try{full32=localStorage.getItem('tndMotion32')==='full'}catch{}
-effect32(full32&&media32.matches);
-media32.addEventListener('change',()=>effect32(false));
+let full32=true;
+try{full32=localStorage.getItem('tndMotion32')!=='light'}catch{}
+effect32(full32);
 mode32.onclick=()=>{const full=!document.body.classList.contains('full32');effect32(full);if(full&&mode32.parentElement.classList.contains('paused'))motionButton.click();try{localStorage.setItem('tndMotion32',full?'full':'light')}catch{}};
 const intro32=document.getElementById('kenali32');
 intro32.onclick=()=>{const stop=el('kenali').classList.toggle('paused');intro32.textContent=stop?'▶':'Ⅱ';intro32.title=stop?'Sambung animasi pengenalan':'Hentikan animasi pengenalan';intro32.setAttribute('aria-label',intro32.title)};
@@ -432,7 +445,7 @@ song.onplay=song.onpause=syncSong;disc.onclick=()=>{if(song.paused)openMusic();e
 function enterTnd(){
 const cover=el('welcome');if(!cover||cover.classList.contains('leaving'))return;
 try{localStorage.setItem('tndSalam30','1')}catch{}
-cover.classList.add('leaving');cover.inert=true;setTimeout(()=>cover.remove(),matchMedia('(prefers-reduced-motion: reduce)').matches?0:420);
+cover.classList.add('leaving');cover.inert=true;setTimeout(()=>cover.remove(),document.body.classList.contains('full32')?420:0);
 document.querySelectorAll('[inert]').forEach(item=>item.inert=false);tunes.hidden=false;
 if(location.hash&&!location.hash.startsWith('#nota-'))el(location.hash.slice(1))?.scrollIntoView();
 (document.querySelector('#reader:not([hidden]) h1')||document.querySelector('article button')).focus({preventScroll:true})}
@@ -596,7 +609,7 @@ new MutationObserver(restart).observe(box,{attributes:true,attributeFilter:['ope
 if(el('welcome')){const waitCover=new MutationObserver(()=>{if(!el('welcome')){waitCover.disconnect();restart()}});waitCover.observe(document.body,{childList:true})}
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;restart()},{threshold:.3}).observe(reel);select(0,false);
 let track=document.querySelector('#projek .missions'),links=[...document.querySelectorAll('#projek .dots31 button')];
-links.forEach((b,i)=>b.onclick=()=>track.scrollTo({left:track.children[i].offsetLeft-track.children[0].offsetLeft,behavior:reduce.matches?'instant':'smooth'}));
+links.forEach((b,i)=>b.onclick=()=>track.scrollTo({left:track.children[i].offsetLeft-track.children[0].offsetLeft,behavior:document.body.classList.contains('full32')?'smooth':'instant'}));
 function position(){let i=Math.round(track.scrollLeft/(track.children[0].offsetWidth+12));if(track.scrollLeft>1&&track.scrollLeft+track.clientWidth>=track.scrollWidth-2)i=2;links.forEach((b,j)=>b.setAttribute('aria-current',i===j))}
 track.addEventListener('scroll',position,{passive:true});position();
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('reveal31');observer.unobserve(e.target)}}));
