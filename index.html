@@ -521,6 +521,17 @@ resume30();
 try{if(location.hash||(!new URLSearchParams(location.search).has('intro')&&localStorage.getItem('tndSalam30'))){if(el('welcome'))el('welcome').hidden=true;enterTnd()}}catch{}
 ;
 (()=>{
+for(const img of document.querySelectorAll('img[src^="visual31-"]')){
+ const url=img.src;
+ let tries=0;
+ function retry(){
+   if(tries>=2)return;
+   tries++;
+   setTimeout(()=>{if(!img.naturalWidth)img.src=url+'?semak='+tries},tries*850);
+ }
+ img.addEventListener('error',retry);
+ if(img.complete&&!img.naturalWidth)retry();
+}
 const arena=el('arena'),reel=arena.querySelector('.reel31'),cards=[...reel.querySelectorAll('.game31')],pause=el('pause31'),dots=[...arena.querySelectorAll('.dots31 button')],reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let idx=0,paused=reduce.matches,visible=false,timer,down=null,swiped=false;
 function restart(){clearInterval(timer);if(visible&&!document.hidden&&!paused&&!box.open&&!el('welcome')&&reader2.hidden)timer=setInterval(()=>select(idx-1,false),5000)}
