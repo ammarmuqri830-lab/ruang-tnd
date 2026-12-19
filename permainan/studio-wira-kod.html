@@ -4476,10 +4476,10 @@ b,strong{font-weight:800}
     <button class="role" data-r="Ibu bapa">👪 Ibu bapa</button>
    </div>
    <label class="lbl" for="inName">Nama samaran</label>
-   <input class="field" id="inName" maxlength="30" autocomplete="off" placeholder="Contoh: Wira Biru">
+   <input class="field" autocomplete="off" id="inName" maxlength="30" placeholder="Contoh: Wira Biru">
    <div id="kelasBox">
     <label class="lbl" for="inKelas">Kod kelas</label>
-    <input class="field" id="inKelas" maxlength="20" placeholder="Contoh: 1 Bestari">
+    <input class="field" autocomplete="off" id="inKelas" maxlength="20" placeholder="Contoh: 1 Bestari">
    </div>
    <label class="lbl" for="inPin">PIN 4 nombor</label>
    <input class="field pin" id="inPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="• • • •" autocomplete="off">
@@ -4824,36 +4824,86 @@ const key=s=>String(s).toLowerCase().replace(/\s+/g,"");
 const store={get(k,d){try{const v=localStorage.getItem(LS+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(LS+k,JSON.stringify(v))}catch(e){}}};
 
 /* ======================= SIMPANAN (Google Sheet atau peranti) ======================= */
-const localDB={
- read(){return store.get("db",{})},write(d){store.set("db",d)},
- top(d){return Object.values(d).filter(p=>p.jumlah>0).map(p=>({nama:p.nama,kelas:p.kelas,jumlah:p.jumlah,selesai:p.best.filter(x=>x>0).length})).sort((a,b)=>b.jumlah-a.jumlah).slice(0,10)},
- call(a,x){const d=this.read(),k=key(x.nama)+"|"+key(x.kelas);let p=d[k];
-  if(a==="top")return{ok:true,top:this.top(d)};
-  if(a==="login"){if(!p){p=d[k]={nama:x.nama,kelas:x.kelas,peranan:x.peranan,pin:x.pin,open:1,best:[0,0,0,0,0],jumlah:0};this.write(d);return{ok:true,baru:true,player:p}}
-   if(p.pin!==x.pin)return{ok:false,error:"PIN salah untuk nama dan kelas ini."};return{ok:true,player:p}}
-  if(a==="save"){if(!p||p.pin!==x.pin)return{ok:false,error:"Sila log masuk semula."};
-   p.best[x.level-1]=Math.max(p.best[x.level-1],x.skor);p.open=Math.max(p.open,Math.min(6,x.level+1));p.jumlah=p.best.reduce((s,v)=>s+v,0);this.write(d);return{ok:true,player:p,top:this.top(d)}}
- }};
 let sheetOK=null;
 async function rawGet(){const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),15000);
  try{const r=await fetch(SCRIPT_URL+"?g="+GAME_ID+"&n=10",{signal:ctl.signal});return JSON.parse(await r.text())}finally{clearTimeout(to)}}
 async function checkSheet(){if(!SCRIPT_URL){sheetOK=false;return false}if(sheetOK!==null)return sheetOK;
- const r=await rawGet();sheetOK=!!(r&&r.ok&&r.ver>=2);if(!sheetOK){const w=$("svWarn");w.hidden=false;w.textContent="Nota guru: Apps Script di Google Sheet belum menyokong permainan ini. Buat masa ini skor disimpan dalam peranti sahaja."}return sheetOK}
+ const r=await rawGet();sheetOK=!!(r&&r.ok&&r.ver>=3);if(!sheetOK){const w=$("svWarn");w.hidden=false;w.textContent="Sistem markah belum tersedia. Cuba semula."}return sheetOK}
 const online=()=>SCRIPT_URL&&sheetOK===true;
 async function api(action,data={}){
- if(SCRIPT_URL&&sheetOK===null){try{await checkSheet()}catch(e){if(action==="login"){const w=$("svWarn");w.hidden=false;w.textContent="Google Sheet tidak dapat dihubungi sekarang. Anda masih boleh bermain. Skor akan dihantar apabila talian pulih.";return localDB.call(action,data)}if(action!=="top")throw new Error("Tiada sambungan internet")}}
- if(!online())return localDB.call(action,data);
+ if(SCRIPT_URL&&sheetOK===null){try{await checkSheet()}catch(e){if(action==="login"){const w=$("svWarn");w.hidden=false;w.textContent="Google Sheet tidak dapat dihubungi sekarang. Sambung semula internet untuk log masuk.";throw new Error("Sambungan kepada sistem markah diperlukan.")}if(action!=="top")throw new Error("Tiada sambungan internet")}}
+ if(!online())throw new Error("Sambungan kepada sistem markah diperlukan.");
  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),20000);
  try{const r=action==="top"?await fetch(SCRIPT_URL+"?g="+GAME_ID+"&n=10",{signal:ctl.signal}):await fetch(SCRIPT_URL,{method:"POST",signal:ctl.signal,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,game:GAME_ID,...data})});
   const txt=await r.text();try{return JSON.parse(txt)}catch(e){throw new Error("Pelayan Google Sheet tidak memberi jawapan yang betul")}}
  catch(e){if(e.name==="AbortError")throw new Error("Sambungan terlalu perlahan");throw e}finally{clearTimeout(to)}}
-const pend={get(){return store.get("pending",[])},set(a){store.set("pending",a)}};
-let flushing=false;
-async function saveRec(rec){let r=await api("save",rec);if(r&&!r.ok&&/tidak dijumpai/i.test(r.error||"")&&online()){const l=await api("login",{nama:rec.nama,kelas:rec.kelas,pin:rec.pin,peranan:G.role});if(l&&l.ok)r=await api("save",rec)}return r}
-async function flushPending(){if(flushing)return;if(SCRIPT_URL&&sheetOK===null){try{await checkSheet()}catch(e){return}}if(!online())return;const list=pend.get();if(!list.length)return;flushing=true;const left=[];
- for(const rec of list){try{const r=await saveRec(rec);if(r.ok){if(G.player&&key(G.player.nama)===key(rec.nama)&&key(G.player.kelas)===key(rec.kelas))G.player=r.player}else left.push(rec)}catch(e){left.push(rec)}}
- pend.set(left);flushing=false;if(!left.length&&list.length&&$("map").classList.contains("on"))openMap("✅ Skor yang tertangguh telah disimpan.")}
-addEventListener("online",()=>flushPending());
+
+// Only non-identifying score fields may be queued. A fresh authenticated session is required for a retry.
+const prefix19='wirakod.';
+let owner19="",flushing=false;
+const fields19=({level,skor,bintang,ketepatan,masa})=>({level,skor,bintang,ketepatan,masa});
+async function ref19(id){
+ const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(prefix19+"|"+id));
+ return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,"0")).join("");
+}
+const identify19=(nama,kelas)=>ref19(JSON.stringify([key(nama),key(kelas)]));
+const migration19=(async()=>{
+ try{
+  localStorage.removeItem(prefix19+"last");
+  const p=prefix19+"pending",list=JSON.parse(localStorage.getItem(p)||"[]");
+  if(list.some(x=>x.pin||x.nama)){
+   const safe=await Promise.all(list.map(async x=>({...fields19(x),owner:x.owner||await identify19(x.nama,x.kelas),id:x.id||crypto.randomUUID()})));
+   localStorage.setItem(p,JSON.stringify(safe));
+  }
+  const old=JSON.parse(localStorage.getItem(prefix19+"db")||"{}");
+  for(const x of Object.values(old)){
+   const id=await identify19(x.nama,x.kelas);
+   localStorage.setItem(prefix19+"legacy|"+id,JSON.stringify({open:x.open,best:x.best,jumlah:x.jumlah}));
+  }
+  localStorage.removeItem(prefix19+"db");
+  if(prefix19==="wirakod."){
+   for(const k of Object.keys(localStorage)){
+    if(!/^wirakod\.(stars|theme|script)\|/.test(k))continue;
+    const [kind,...parts]=k.split("|");if(parts.length<2)continue;
+    const target=kind+"|"+await ref19(parts.join("|"));
+    if(!localStorage.getItem(target))localStorage.setItem(target,localStorage.getItem(k));
+    localStorage.removeItem(k);
+   }
+  }
+ }catch{}
+})();
+let themeRef19="";
+async function session19(nama,kelas){
+ await migration19;
+ owner19=await identify19(nama,kelas);
+ themeRef19=await ref19(key(nama)+"|"+key(kelas));
+ $("inPin").value="";
+}
+const pend={
+ get(){try{return JSON.parse(localStorage.getItem(prefix19+"pending")||"[]")}catch{return[]}},
+ set(a){try{localStorage.setItem(prefix19+"pending",JSON.stringify(a));return true}catch{return false}}
+};
+function queue19(rec){
+ const a=pend.get();a.push({...fields19(rec),owner:owner19,id:crypto.randomUUID()});return pend.set(a);
+}
+async function flushPending(){
+ if(flushing||!G.player||!G.pin||!owner19)return;
+ flushing=true;
+ const me=G.player,owner=owner19;
+ try{
+  for(const row of pend.get()){
+   if(row.owner!==owner||!row.id||owner!==owner19)continue;
+   const r=await api("save",{...fields19(row),nama:me.nama,kelas:me.kelas,peranan:G.role,pin:G.pin});
+   if(!r.ok||owner!==owner19)break;
+   pend.set(pend.get().filter(x=>x.id!==row.id));
+   G.player=r.player;
+   if($("map").classList.contains("on"))openMap("✅ Skor tertangguh disimpan.");
+  }
+ }catch{}finally{flushing=false}
+}
+addEventListener("online",flushPending);
+addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
+
 
 /* ======================= BUNYI ======================= */
 let AC=null,soundOn=store.get("sound",true);
@@ -4890,7 +4940,7 @@ const TH=()=>THEMES[G.theme]||THEMES.sisa;
 
 /* ======================= KEADAAN ======================= */
 const G={player:null,pin:"",role:"Murid",theme:"sisa",level:0,step:0,score:0,ok:0,tot:0,t0:0,steps:[],busy:false};
-const pk=()=>G.player?key(G.player.nama)+"|"+key(G.player.kelas):"tetamu";
+const pk=()=>themeRef19;
 
 /* ======================= SKRIN ======================= */
 let w3ok=false;
@@ -4919,7 +4969,7 @@ async function boot(){
  prog(92,"Menyemak sambungan Google Sheet…");
  try{await Promise.race([checkSheet(),sleep(6000)])}catch(e){}
  prog(100,"Siap!");window.__ready=true;await sleep(250);
- const last=store.get("last",null);if(last){$("inName").value=last.nama||"";$("inKelas").value=last.kelas||"";setRole(last.peranan||"Murid")}
+ 
  show("login");
 }
 const THUMB={};
@@ -4941,7 +4991,7 @@ async function doLogin(){
  const b=$("loginBtn");b.disabled=true;b.textContent="Menyemak…";
  try{const r=await api("login",{nama,kelas,pin,peranan:G.role});
   if(!r||!r.ok)return fail((r&&r.error)||"Log masuk gagal. Cuba lagi.");
-  G.player=r.player;G.pin=pin;store.set("last",{nama,kelas,peranan:G.role});sfx.good();
+  await session19(nama,kelas);G.player=r.player;G.pin=pin;sfx.good();
   const th=store.get("theme|"+pk(),null);flushPending();
   if(th&&THEMES[th]){G.theme=th;openMap(r.baru?"Selamat datang, Wira Kod baharu!":"Selamat kembali, "+G.player.nama.split(" ")[0]+"!")}else openThemes(true);
  }catch(e){fail("Tiada sambungan internet. Semak talian dan cuba lagi. ("+e.message+")")}
@@ -4968,7 +5018,7 @@ function openMap(note){show("map");const p=G.player;$("mAv").textContent=(p.nama
  $("mapMsg").textContent=note||(open>5?"🏆 Semua peringkat selesai! Main semula untuk tingkatkan skor.":"");
 }
 $("mThBtn").onclick=()=>{sfx.tap();openThemes(false)};
-$("logout").onclick=()=>{sfx.tap();G.player=null;$("inPin").value="";show("login")};
+$("logout").onclick=()=>{G.pin="";owner19="";G.player=null;for(const id of ["inPin","inName","inKelas"])$(id).value="";location.reload()};
 $("boardBtn1").onclick=()=>openBoard("login");$("boardBtn2").onclick=()=>openBoard("map");
 
 /* ======================= PAPAN PENDAHULU ======================= */
@@ -4976,7 +5026,7 @@ let boardBack="login";
 async function openBoard(back){boardBack=back;sfx.tap();show("board");const L=$("bdList");L.innerHTML='<p class="msg">Memuatkan…</p>';
  $("bdSub").textContent=online()?"10 skor tertinggi · Google Sheet":"10 skor tertinggi · peranti ini";
  try{const r=await api("top");const top=(r&&r.top)||[];if(!top.length){L.innerHTML='<p class="msg">Belum ada skor. Jadilah yang pertama!</p>';return}
-  L.innerHTML=top.map((t,i)=>{const me=G.player&&key(t.nama)===key(G.player.nama)&&key(t.kelas)===key(G.player.kelas);return '<div class="r'+(me?" me":"")+'"><div class="k">'+(i+1)+'</div><div class="nm"><b>'+(me?"Anda":"Pemain "+(i+1))+'</b><small>'+(t.selesai||0)+'/5 peringkat</small></div><div class="sc">'+Number(t.jumlah||0).toLocaleString("ms-MY")+'</div></div>'}).join("")}
+  L.innerHTML=top.map((t,i)=>{return '<div class="r'+""+'"><div class="k">'+(i+1)+'</div><div class="nm"><b>'+("Pemain "+(i+1))+'</b><small>'+(t.selesai||0)+'/5 peringkat</small></div><div class="sc">'+Number(t.jumlah||0).toLocaleString("ms-MY")+'</div></div>'}).join("")}
  catch(e){L.innerHTML='<p class="msg">Tidak dapat memuatkan papan pendahulu. Semak sambungan internet.</p>'}}
 $("bdBack").onclick=()=>{sfx.tap();if(boardBack==="map"&&G.player)openMap();else show("login")};
 
@@ -4996,8 +5046,8 @@ async function finishLevel(){
  $("rsNext").hidden=i>=4;$("rsNext").textContent="Peringkat "+(i+2)+": "+(LEVELS[i+1]?LEVELS[i+1].title:"")+" ▶";
  const olds=store.get("stars|"+pk(),[0,0,0,0,0]);olds[i]=Math.max(olds[i]||0,st);store.set("stars|"+pk(),olds);
  const rec={nama:G.player.nama,kelas:G.player.kelas,pin:G.pin,level:i+1,skor:G.score,bintang:st,ketepatan:acc,masa:secs};const sv=$("rsSave");sv.textContent="Menyimpan skor…";
- try{const r=await saveRec(rec);if(r&&r.ok){G.player=r.player;sv.textContent=online()?"✅ Skor disimpan ke Google Sheet guru.":"✅ Skor disimpan dalam peranti ini."}else throw new Error((r&&r.error)||"Gagal")}
- catch(e){const p=pend.get();p.push(rec);pend.set(p);G.player.best[i]=Math.max(G.player.best[i]||0,G.score);G.player.open=Math.max(G.player.open||1,Math.min(6,i+2));G.player.jumlah=G.player.best.reduce((s,v)=>s+(Number(v)||0),0);sv.textContent="⚠️ Tiada sambungan. Skor disimpan sementara dan akan dihantar apabila talian pulih."}
+ try{const r=await api("save",rec);if(r&&r.ok){G.player=r.player;sv.textContent=online()?"✅ Skor disimpan ke Google Sheet guru.":"✅ Skor disimpan dalam peranti ini."}else throw new Error((r&&r.error)||"Gagal")}
+ catch(e){const queued19=queue19(rec);G.player.best[i]=Math.max(G.player.best[i]||0,G.score);G.player.open=Math.max(G.player.open||1,Math.min(6,i+2));G.player.jumlah=G.player.best.reduce((s,v)=>s+(Number(v)||0),0);sv.textContent=queued19?"Skor belum dihantar. Log masuk semula pada peranti ini apabila talian pulih.":"Skor belum disimpan. Semak sambungan dan ruang peranti."}
 }
 $("rsNext").onclick=()=>{sfx.tap();openIntro(G.level+1)};
 $("rsRetry").onclick=()=>{sfx.tap();openIntro(G.level)};
@@ -5478,7 +5528,7 @@ for(const id of ['login','map']){
  find(id).prepend(bar);
 }
 paint();for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,paint);
-find('loginBtn').insertAdjacentHTML('beforebegin','<p class="tndTip">Gunakan nama samaran, kod kelas dan PIN khas permainan. Nama dan kelas boleh dibaca melalui sistem markah. Jangan guna PIN peribadi.</p>');
+find('loginBtn').insertAdjacentHTML('beforebegin','<p class="tndTip">Gunakan nama samaran, kod kelas dan PIN khas permainan. Papan kedudukan menyembunyikan nama dan kelas. Pilih Keluar selepas bermain. Jangan guna PIN peribadi.</p>');
 const audio=find('soundBtn')||find('muteBtn');
 function soundLabel(){audio.setAttribute('aria-label',audio.textContent.includes('🔇')?'Hidupkan bunyi':'Matikan bunyi')}
 soundLabel();new MutationObserver(soundLabel).observe(audio,{childList:true,subtree:true,characterData:true});

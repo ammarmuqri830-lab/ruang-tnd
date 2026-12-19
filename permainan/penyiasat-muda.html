@@ -4282,8 +4282,8 @@ body.menu .screen .panel{background:linear-gradient(180deg,#14204ae6,#0d1533f0);
  <div class="panel">
   <label>Saya ialah</label>
   <div class="roles" id="roles"><button type="button" data-r="Murid" class="sel">🎒 Murid</button><button type="button" data-r="Guru">🧑‍🏫 Guru</button><button type="button" data-r="Ibu bapa">👪 Ibu bapa</button></div>
-  <label for="inName">Nama samaran</label><input id="inName" maxlength="30" autocomplete="off" placeholder="Contoh: Wira Biru">
-  <div id="kelasBox"><label for="inKelas">Kod kelas</label><input id="inKelas" maxlength="20" autocomplete="off" placeholder="Contoh: 1 Bestari"></div>
+  <label for="inName">Nama samaran</label><input autocomplete="off" id="inName" maxlength="30" placeholder="Contoh: Wira Biru">
+  <div id="kelasBox"><label for="inKelas">Kod kelas</label><input autocomplete="off" id="inKelas" maxlength="20" placeholder="Contoh: 1 Bestari"></div>
   <label for="inPin">PIN 4 nombor</label><input id="inPin" type="password" class="pin" maxlength="4" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="••••">
   <div class="mute small" style="margin-top:6px">Kali pertama? Cipta PIN sendiri dan ingat. Esok masukkan nama, kelas dan PIN yang sama untuk sambung peringkat.</div>
   <div class="err" id="loginErr"></div>
@@ -4440,20 +4440,8 @@ const LEVELS=[
 
 /* ======================= SIMPANAN (Google Sheet atau peranti) ======================= */
 const key=s=>String(s).toLowerCase().replace(/\s+/g,"");
-const localDB={
- read(){try{return JSON.parse(localStorage.getItem("opsbp2.db"))||{}}catch(e){return{}}},
- write(d){try{localStorage.setItem("opsbp2.db",JSON.stringify(d))}catch(e){}},
- top(d){return Object.values(d).filter(p=>p.jumlah>0).map(p=>({nama:p.nama,kelas:p.kelas,jumlah:p.jumlah,selesai:p.best.filter(x=>x>0).length})).sort((a,b)=>b.jumlah-a.jumlah).slice(0,10)},
- call(a,x){
-  const d=this.read(),k=key(x.nama)+"|"+key(x.kelas);let p=d[k];
-  if(a==="top")return{ok:true,top:this.top(d)};
-  if(a==="login"){if(!p){p=d[k]={nama:x.nama,kelas:x.kelas,peranan:x.peranan,pin:x.pin,open:1,best:[0,0,0,0,0],jumlah:0};this.write(d);return{ok:true,baru:true,player:p}}
-   if(p.pin!==x.pin)return{ok:false,error:"PIN salah untuk nama dan kelas ini."};return{ok:true,player:p}}
-  if(a==="save"){if(!p||p.pin!==x.pin)return{ok:false,error:"Sila log masuk semula."};
-   p.best[x.level-1]=Math.max(p.best[x.level-1],x.skor);p.open=Math.max(p.open,Math.min(6,x.level+1));p.jumlah=p.best.reduce((s,v)=>s+v,0);this.write(d);return{ok:true,player:p,top:this.top(d)}}
- }};
 async function api(action,data={}){
- if(!SCRIPT_URL)return localDB.call(action,data);
+ if(!SCRIPT_URL)throw new Error("Sambungan kepada sistem markah diperlukan.");
  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),20000);
  try{
   const r=action==="top"?await fetch(SCRIPT_URL+"?n=10",{signal:ctl.signal}):await fetch(SCRIPT_URL,{method:"POST",signal:ctl.signal,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,...data})});
@@ -4462,12 +4450,73 @@ async function api(action,data={}){
  finally{clearTimeout(to)}
 }
 /* Skor yang gagal dihantar disimpan dan dihantar semula secara automatik */
-const pend={get(){try{return JSON.parse(localStorage.getItem("opsbp2.pending"))||[]}catch(e){return[]}},set(a){try{localStorage.setItem("opsbp2.pending",JSON.stringify(a))}catch(e){}}};
-let flushing=false;
-async function flushPending(){if(flushing||!SCRIPT_URL)return;const list=pend.get();if(!list.length)return;flushing=true;const left=[];
- for(const rec of list){try{const r=await api("save",rec);if(r.ok){if(G.player&&key(G.player.nama)===key(rec.nama)&&key(G.player.kelas)===key(rec.kelas))G.player=r.player}else left.push(rec)}catch(e){left.push(rec)}}
- pend.set(left);flushing=false;if(!left.length&&$("map").classList.contains("on"))openMap("✅ Skor yang tertangguh telah disimpan.")}
-addEventListener("online",()=>flushPending());
+
+// Only non-identifying score fields may be queued. A fresh authenticated session is required for a retry.
+const prefix19='opsbp2.';
+let owner19="",flushing=false;
+const fields19=({level,skor,bintang,ketepatan,masa})=>({level,skor,bintang,ketepatan,masa});
+async function ref19(id){
+ const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(prefix19+"|"+id));
+ return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,"0")).join("");
+}
+const identify19=(nama,kelas)=>ref19(JSON.stringify([key(nama),key(kelas)]));
+const migration19=(async()=>{
+ try{
+  localStorage.removeItem(prefix19+"last");
+  const p=prefix19+"pending",list=JSON.parse(localStorage.getItem(p)||"[]");
+  if(list.some(x=>x.pin||x.nama)){
+   const safe=await Promise.all(list.map(async x=>({...fields19(x),owner:x.owner||await identify19(x.nama,x.kelas),id:x.id||crypto.randomUUID()})));
+   localStorage.setItem(p,JSON.stringify(safe));
+  }
+  const old=JSON.parse(localStorage.getItem(prefix19+"db")||"{}");
+  for(const x of Object.values(old)){
+   const id=await identify19(x.nama,x.kelas);
+   localStorage.setItem(prefix19+"legacy|"+id,JSON.stringify({open:x.open,best:x.best,jumlah:x.jumlah}));
+  }
+  localStorage.removeItem(prefix19+"db");
+  if(prefix19==="wirakod."){
+   for(const k of Object.keys(localStorage)){
+    if(!/^wirakod\.(stars|theme|script)\|/.test(k))continue;
+    const [kind,...parts]=k.split("|");if(parts.length<2)continue;
+    const target=kind+"|"+await ref19(parts.join("|"));
+    if(!localStorage.getItem(target))localStorage.setItem(target,localStorage.getItem(k));
+    localStorage.removeItem(k);
+   }
+  }
+ }catch{}
+})();
+let themeRef19="";
+async function session19(nama,kelas){
+ await migration19;
+ owner19=await identify19(nama,kelas);
+ themeRef19=await ref19(key(nama)+"|"+key(kelas));
+ $("inPin").value="";
+}
+const pend={
+ get(){try{return JSON.parse(localStorage.getItem(prefix19+"pending")||"[]")}catch{return[]}},
+ set(a){try{localStorage.setItem(prefix19+"pending",JSON.stringify(a));return true}catch{return false}}
+};
+function queue19(rec){
+ const a=pend.get();a.push({...fields19(rec),owner:owner19,id:crypto.randomUUID()});return pend.set(a);
+}
+async function flushPending(){
+ if(flushing||!G.player||!G.pin||!owner19)return;
+ flushing=true;
+ const me=G.player,owner=owner19;
+ try{
+  for(const row of pend.get()){
+   if(row.owner!==owner||!row.id||owner!==owner19)continue;
+   const r=await api("save",{...fields19(row),nama:me.nama,kelas:me.kelas,peranan:G.role,pin:G.pin});
+   if(!r.ok||owner!==owner19)break;
+   pend.set(pend.get().filter(x=>x.id!==row.id));
+   G.player=r.player;
+   if($("map").classList.contains("on"))openMap("✅ Skor tertangguh disimpan.");
+  }
+ }catch{}finally{flushing=false}
+}
+addEventListener("online",flushPending);
+addEventListener("pageshow",e=>{if(e.persisted)location.reload()});
+
 
 /* ======================= BUNYI ======================= */
 let AC=null,soundOn=true;
@@ -4499,7 +4548,7 @@ function wrong(el,x,y){G.total++;G.combo=0;paintScore();sfx.bad();flash();if(el|
 let role="Murid";
 function setRole(r){role=r;document.querySelectorAll("#roles button").forEach(b=>b.classList.toggle("sel",b.dataset.r===r));$("kelasBox").style.display=r==="Murid"?"":"none"}
 document.querySelectorAll("#roles button").forEach(b=>b.onclick=()=>{sfx.tap();setRole(b.dataset.r)});
-try{const s=JSON.parse(localStorage.getItem("opsbp2.last"));if(s){$("inName").value=s.nama||"";$("inKelas").value=s.kelas||"";setRole(s.peranan||"Murid")}}catch(e){}
+
 $("inPin").oninput=e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,4)};
 ["inName","inKelas","inPin"].forEach(id=>$(id).addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("loginBtn").click()}}));
 $("loginBtn").onclick=async()=>{
@@ -4511,7 +4560,7 @@ $("loginBtn").onclick=async()=>{
  const b=$("loginBtn");b.disabled=true;b.textContent="⏳ Menyemak...";
  try{const r=await api("login",{nama,kelas,pin,peranan:role});
   if(!r.ok){err.textContent=r.error||"Gagal log masuk.";return}
-  G.player=r.player;G.pin=pin;G.role=role;try{localStorage.setItem("opsbp2.last",JSON.stringify({nama,kelas,peranan:role}))}catch(e){}
+  await session19(nama,kelas);G.player=r.player;G.pin=pin;G.role=role;
   $("inPin").value="";sfx.good();flushPending();openMap(r.baru?"Selamat datang, ejen baharu! Mulakan Peringkat 1.":(G.player.open>5?"Selamat kembali! Semua peringkat selesai. Main semula untuk tambah skor.":"Selamat kembali! Sambung di peringkat "+G.player.open+"."));
  }catch(e){err.textContent="Tiada sambungan ke pangkalan data. Semak internet dan cuba lagi."}
  finally{b.disabled=false;b.textContent="▶ Masuk"}
@@ -4533,7 +4582,7 @@ function openMap(msg=""){
 /* Bintang disimpan sebagai sebahagian skor terbaik: kira semula daripada nisbah skor */
 const LV_MAX=[2100,2200,950,1550,1750];
 function starsOf(score,i){const f=score/LV_MAX[i];return f>=.7?3:f>=.45?2:1}
-$("logout").onclick=()=>{sfx.tap();G.player=null;menuBg();show("login")};
+$("logout").onclick=()=>{G.pin="";owner19="";G.player=null;for(const id of ["inPin","inName","inKelas"])$(id).value="";location.reload()};
 
 /* ======================= TAKLIMAT ======================= */
 function openIntro(i){
@@ -4615,8 +4664,8 @@ async function finishLevel(){
  try{const r=await api("save",rec);if(!r.ok)throw new Error(r.error);G.player=r.player;
   msg.textContent=SCRIPT_URL?(G.player.open>5?"✅ Kemajuan disimpan. Semua peringkat selesai!":"✅ Kemajuan disimpan. Peringkat "+G.player.open+" dibuka."):"Mod demo: kemajuan disimpan dalam peranti ini sahaja.";
   renderBoard($("lbList"),r.top||[],G.player)}
- catch(e){const p=pend.get();p.push(rec);pend.set(p);
-  msg.textContent="⚠️ Internet bermasalah. Skor disimpan dalam peranti dan akan dihantar semula secara automatik.";
+ catch(e){const queued19=queue19(rec);
+  msg.textContent=queued19?"Skor belum dihantar. Log masuk semula pada peranti ini apabila talian pulih.":"Skor belum disimpan. Semak sambungan dan ruang peranti.";
   G.player.open=Math.max(G.player.open,Math.min(6,i+2));G.player.best[i]=Math.max(G.player.best[i],G.score);G.player.jumlah=G.player.best.reduce((a,b)=>a+b,0);renderBoard($("lbList"),[],null)}
  if(i===4&&G.player.open>5)setTimeout(()=>banner("MISI LENGKAP!","LENCANA PENYIASAT CEKAP",true),900);
 }
@@ -4627,8 +4676,8 @@ function renderBoard(ol,list,me){
  ol.innerHTML="";if(list===null){ol.innerHTML="<li class='mute'>⏳ Memuatkan...</li>";return}
  if(!list.length){ol.innerHTML="<li class='mute'>Belum ada pemain. Jadilah yang pertama!</li>";return}
  list.forEach((r,i)=>{const li=document.createElement("li");li.innerHTML='<span class="p"></span><span class="n"><span></span><small></small></span><span class="s"></span>';
-  li.querySelector(".p").textContent="#"+(i+1);li.querySelector(".n span").textContent=me&&key(r.nama)===key(me.nama)&&key(r.kelas)===key(me.kelas)?"Anda":"Pemain "+(i+1);li.querySelector(".n small").textContent=r.selesai+"/5 peringkat";li.querySelector(".s").textContent=r.jumlah;
-  if(me&&key(r.nama)===key(me.nama)&&key(r.kelas)===key(me.kelas))li.classList.add("me");ol.appendChild(li)});
+  li.querySelector(".p").textContent="#"+(i+1);li.querySelector(".n span").textContent="Pemain "+(i+1);li.querySelector(".n small").textContent=r.selesai+"/5 peringkat";li.querySelector(".s").textContent=r.jumlah;
+  ol.appendChild(li)});
 }
 async function openBoard(back){show("board");$("lbMsg2").textContent=SCRIPT_URL?"":"Mod demo: hanya pemain dalam peranti ini.";renderBoard($("lbList2"),null);
  try{const r=await api("top");renderBoard($("lbList2"),r.top||[],G.player)}catch(e){$("lbList2").innerHTML="<li class='mute'>Papan pendahulu tidak dapat dimuatkan.</li>"}
@@ -5163,7 +5212,7 @@ for(const id of ['login','map']){
  find(id).prepend(bar);
 }
 paint();for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,paint);
-find('loginBtn').insertAdjacentHTML('beforebegin','<p class="tndTip">Gunakan nama samaran, kod kelas dan PIN khas permainan. Nama dan kelas boleh dibaca melalui sistem markah. Jangan guna PIN peribadi.</p>');
+find('loginBtn').insertAdjacentHTML('beforebegin','<p class="tndTip">Gunakan nama samaran, kod kelas dan PIN khas permainan. Papan kedudukan menyembunyikan nama dan kelas. Pilih Keluar selepas bermain. Jangan guna PIN peribadi.</p>');
 const audio=find('soundBtn')||find('muteBtn');
 function soundLabel(){audio.setAttribute('aria-label',audio.textContent.includes('🔇')?'Hidupkan bunyi':'Matikan bunyi')}
 soundLabel();new MutationObserver(soundLabel).observe(audio,{childList:true,subtree:true,characterData:true});
