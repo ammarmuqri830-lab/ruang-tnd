@@ -4283,13 +4283,13 @@ body.menu .screen .panel{background:linear-gradient(180deg,#14204ae6,#0d1533f0);
   <label>Saya ialah</label>
   <div class="roles" id="roles"><button type="button" data-r="Murid" class="sel">🎒 Murid</button><button type="button" data-r="Guru">🧑‍🏫 Guru</button><button type="button" data-r="Ibu bapa">👪 Ibu bapa</button></div>
   <label for="inName">Nama samaran</label><input autocomplete="off" id="inName" maxlength="30" placeholder="Contoh: Wira Biru">
-  <div id="kelasBox"><label for="inKelas">Kod kelas</label><input autocomplete="off" id="inKelas" maxlength="20" placeholder="Contoh: 1 Bestari"></div>
+  <div id="kelasBox"><label for="inKelas">Kod kelas atau kod sendiri</label><input autocomplete="off" id="inKelas" maxlength="20" placeholder="Kod daripada guru atau kod lama"></div>
   <label for="inPin">PIN 4 nombor</label><input id="inPin" type="password" class="pin" maxlength="4" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="••••">
   <div class="mute small" style="margin-top:6px">Kali pertama? Cipta PIN sendiri dan ingat. Esok masukkan nama, kelas dan PIN yang sama untuk sambung peringkat.</div>
   <div class="err" id="loginErr"></div>
  </div>
  <button class="btn" id="loginBtn">▶ Masuk</button>
- <button class="btn ghost" id="boardBtn">🏆 Papan Pendahulu</button>
+ <button class="btn ghost" id="boardBtn">🏆 Papan Kedudukan</button>
 </section>
 
 <!-- PETA PERINGKAT -->
@@ -4366,7 +4366,7 @@ body.menu .screen .panel{background:linear-gradient(180deg,#14204ae6,#0d1533f0);
 
 <!-- PAPAN PENDAHULU -->
 <section class="screen gap" id="board">
- <span class="tag">Papan pendahulu · Jumlah skor 5 peringkat</span>
+ <span class="tag">Papan kedudukan · Jumlah skor 5 peringkat</span>
  <div class="panel lb"><h3>🏆 10 TERBAIK</h3><ol id="lbList2"></ol></div>
  <div class="status" id="lbMsg2"></div>
  <button class="btn ghost" id="boardBack">← Kembali</button>
@@ -4680,7 +4680,7 @@ function renderBoard(ol,list,me){
   ol.appendChild(li)});
 }
 async function openBoard(back){show("board");$("lbMsg2").textContent=SCRIPT_URL?"":"Mod demo: hanya pemain dalam peranti ini.";renderBoard($("lbList2"),null);
- try{const r=await api("top");renderBoard($("lbList2"),r.top||[],G.player)}catch(e){$("lbList2").innerHTML="<li class='mute'>Papan pendahulu tidak dapat dimuatkan.</li>"}
+ try{const r=await api("top");renderBoard($("lbList2"),r.top||[],G.player)}catch(e){$("lbList2").innerHTML="<li class='mute'>Papan kedudukan tidak dapat dimuatkan.</li>"}
  $("boardBack").onclick=()=>{sfx.tap();back()}}
 $("boardBtn").onclick=()=>{sfx.tap();openBoard(()=>show("login"))};
 $("mapBoard").onclick=()=>{sfx.tap();openBoard(()=>openMap())};
@@ -5212,7 +5212,7 @@ for(const id of ['login','map']){
  find(id).prepend(bar);
 }
 paint();for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,paint);
-find('loginBtn').insertAdjacentHTML('beforebegin','<p class="tndTip">Gunakan nama samaran, kod kelas dan PIN khas permainan. Papan kedudukan menyembunyikan nama dan kelas. Pilih Keluar selepas bermain. Jangan guna PIN peribadi.</p>');
+find('loginBtn').insertAdjacentHTML('beforebegin','<p class="tndTip">Gunakan nama samaran dan PIN khas permainan. Jangan kongsi PIN.</p>');
 const audio=find('soundBtn')||find('muteBtn');
 function soundLabel(){audio.setAttribute('aria-label',audio.textContent.includes('🔇')?'Hidupkan bunyi':'Matikan bunyi')}
 soundLabel();new MutationObserver(soundLabel).observe(audio,{childList:true,subtree:true,characterData:true});
@@ -5225,6 +5225,38 @@ if(!find('liteBtn')){
  find('login').querySelector('.tndTools').append(button);
  button.insertAdjacentHTML('afterend','<small style="background:#102b45;color:white;padding:5px 10px;border-radius:10px">Pilih grafik sebelum log masuk.</small>');
 }
+})();
+</script>
+<style>
+#login{padding:12px 14px!important;justify-content:safe center;overflow-y:auto}
+#login .wrap{padding:0!important;margin:auto;max-width:480px}
+#login .logo,#login .center{margin:0 auto 8px!important;padding:0!important;text-align:center}
+#login .emblem{display:none}
+#login h1{font-size:clamp(23px,5vw,30px)!important;line-height:1.12;margin:5px auto!important}
+#login p,#login .note,#login .mute{margin:5px auto!important;line-height:1.38}
+#login .card,#login .glass{padding:14px!important;margin:0 auto!important;width:100%;max-width:460px}
+#login label{margin:7px 0 4px!important;font-size:14px}
+#login input{padding:9px 12px!important;font-size:16px;min-height:42px}
+#login .tndTools{margin:5px auto!important;gap:5px;flex-wrap:wrap}
+#login .tndTools small{display:none}
+#login .tndTip,#login .help{font-size:13px!important}
+#login .roles button{padding:9px 3px!important;font-size:14px}
+#login .solo22,#login summary{cursor:pointer;color:inherit;font:inherit;font-weight:700;font-size:14px;background:transparent;border:0;padding:7px 0;text-decoration:underline;width:auto;min-height:32px}
+#login details{font-size:14px;line-height:1.5;text-align:left}
+#login #loginBtn{margin:6px auto!important}
+</style>
+<script>
+(()=>{
+const k=document.getElementById('inKelas'),btn=document.getElementById('loginBtn');
+k.insertAdjacentHTML('afterend','<button class="solo22" type="button">Belajar sendiri? Jana kod</button><div role="status" style="font-size:14px"></div>');
+const solo=k.nextElementSibling,info=solo.nextElementSibling;
+solo.onclick=()=>{
+if(k.value.trim()){info.textContent='Gunakan kod lama untuk sambung. Kosongkan ruangan hanya jika mahu kod baharu.';return}
+k.value=jana22('DIRI');info.textContent='Simpan kod ini dan gunakan bersama nama samaran serta PIN yang sama untuk ketiga-tiga permainan.';k.select()
+};
+k.addEventListener('input',()=>info.textContent='');
+btn.insertAdjacentHTML('afterend','<details><summary>Bantuan log masuk dan privasi</summary>Gunakan peranan dan butiran asal untuk menyambung. Kod baharu menghasilkan profil lain. Jika terlupa PIN, minta bantuan guru untuk menghubungi Cikgu Ammar secara peribadi. Jangan hantar PIN.<p>Nama samaran, peranan, kod, pengesah PIN dan markah disimpan dalam Google Sheets. Papan kedudukan menyembunyikan nama dan kelas. Pilih Keluar selepas bermain pada peranti bersama.</p></details>');
+function jana22(prefix){return prefix+'-'+Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('')}
 })();
 </script>
 </body>
