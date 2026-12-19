@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Dapur Saji · Promo Saji</title>
-<meta name="claude:search" content="Permainan 3D dalam bahasa Melayu untuk Teknologi dan Digital Tingkatan 1, projek Promo Saji (Teknologi Makanan). Pemain log masuk dengan nama, kelas dan PIN, kemudian menyelesaikan lima level di dapur, pasar, studio foto, makmal inovasi dan kafe: Pinggan Sihat, kos sehidangan, poster beretika, inovasi dengan AI dan analisis maklum balas.">
+<meta name="claude:search" content="Permainan 3D dalam bahasa Melayu untuk Teknologi dan Digital Tingkatan 1, projek Promo Saji (Teknologi Makanan). Pemain log masuk dengan nama, kelas dan PIN, kemudian menyelesaikan lima peringkat di dapur, pasar, studio foto, makmal inovasi dan kafe: Pinggan Sihat, kos sehidangan, poster beretika, inovasi dengan AI dan analisis maklum balas.">
 <meta name="theme-color" content="#1c120c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -4413,8 +4413,8 @@ body.kshort .khead{margin-bottom:6px}body.kshort #kserve{padding:10px 14px}
   <div class="roles" id="roles"><button type="button" data-r="Murid" class="sel">🎒 Murid</button><button type="button" data-r="Guru">🧑‍🏫 Guru</button><button type="button" data-r="Ibu bapa">👪 Ibu bapa</button></div>
   <label for="inName">Nama samaran</label><input autocomplete="off" id="inName" maxlength="30" placeholder="Contoh: Bintang">
   <div id="kelasBox"><label for="inKelas">Kod kelas atau kod sendiri</label><input autocomplete="off" id="inKelas" maxlength="20" placeholder="Kod daripada guru atau kod lama"></div>
-  <label for="inPin">PIN 4 nombor</label><input id="inPin" type="password" class="pin" maxlength="4" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="••••">
-  <div class="note mute">Kali pertama? Cipta PIN sendiri dan ingat. Jika sudah bermain permainan Ruang TnD lain, guna PIN yang sama.</div>
+  <label for="inPin">PIN 4 digit</label><input id="inPin" type="password" class="pin" maxlength="4" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="••••">
+  <div class="note mute">Kali pertama bermain? Cipta PIN khas permainan dan ingat PIN itu. Gunakan PIN yang sama untuk semua permainan Ruang TnD.</div>
   <div class="warn" id="svWarn" hidden></div>
   <div class="err" id="loginErr"></div>
  </div>
@@ -4427,8 +4427,8 @@ body.kshort .khead{margin-bottom:6px}body.kshort #kserve{padding:10px 14px}
  <div class="who"><div class="av" id="mAv">A</div><div><b id="mName"></b><small id="mKelas"></small></div><div class="tot">JUMLAH SKOR<b id="mTot">0</b></div></div>
  <div class="menucard"><div class="mh"><small>MENU MISI · PROMO SAJI</small><h2>Dapur Saji</h2></div><div id="levels"></div></div>
  <div class="status" id="mapMsg"></div>
- <div class="row"><button class="btn ghost" id="mapBoard">🏆 Pendahulu</button><button class="btn ghost" id="logout">⏏ Keluar</button></div>
- <div class="toggles"><button class="pill" id="liteBtn">⚡ Mod ringan: AUTO</button></div>
+ <div class="row"><button class="btn ghost" id="mapBoard">🏆 Kedudukan</button><button class="btn ghost" id="logout">⏏ Keluar</button></div>
+ <div class="toggles"><button class="pill" id="liteBtn">⚡ Mod ringan: AUTOMATIK</button></div>
 </section>
 
 <!-- TAKLIMAT -->
@@ -4486,7 +4486,7 @@ body.kshort .khead{margin-bottom:6px}body.kshort #kserve{padding:10px 14px}
  <div class="row"><button class="btn ghost" id="rRetry">↻ Ulang</button><button class="btn ghost" id="rMap">Menu misi</button></div>
 </section>
 
-<!-- PAPAN PENDAHULU -->
+<!-- PAPAN KEDUDUKAN -->
 <section class="screen gap" id="board">
  <span class="tag" style="justify-content:center">Papan kedudukan · Dapur Saji</span>
  <div class="card lb"><h3>🏆 10 Cef Terbaik</h3><ol id="lbList2"></ol></div>
@@ -4501,6 +4501,31 @@ body.kshort .khead{margin-bottom:6px}body.kshort #kserve{padding:10px 14px}
 <script>
 setTimeout(()=>{if(!window.__ready){const m=document.getElementById("ldMsg");if(m)m.textContent="Ralat memuatkan. Muat semula halaman."}},15000);
 </script>
+<style>
+.guideKey37{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 39px;width:39px;min-height:39px;pointer-events:auto;cursor:pointer;align-self:center;font:bold 21px system-ui;border-radius:13px;background:#e1fff9;color:#004e53;border:1px solid #52d8c6;box-shadow:0 2px 6px #00253628;padding:0}
+.qhead{gap:6px;flex-wrap:wrap}.qhead .tag{flex:1;min-width:100px;overflow-wrap:anywhere}
+#guide37{position:fixed;inset:0;margin:auto;padding:0;width:min(450px,92vw);max-width:94vw;height:fit-content;max-height:89dvh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;border:0;background:#f6fcff;border-radius:24px;color:#102944;box-shadow:0 20px 74px #00112644;text-align:left;font:500 16px/1.42 system-ui,sans-serif}
+#guide37 *{letter-spacing:normal;touch-action:pan-y}
+#guide37::backdrop{background:#031331ba}
+#guide37 .head37{background:linear-gradient(110deg,#092843,#006d74);color:white;padding:18px 22px}
+#guide37 h2{font:800 23px/1.15 system-ui;color:white;text-transform:none;margin:4px 0;text-align:left}
+#guide37 small{color:#9affef;font:bold 12px system-ui}
+#guide37 ol{list-style:none;counter-reset:step;margin:13px 18px;padding:0}
+#guide37 li{display:flex;align-items:flex-start;gap:10px;margin:10px 0;counter-increment:step}
+#guide37 li:before{content:counter(step);background:#d0f6ed;color:#025d58;flex:0 0 28px;text-align:center;font:bold 16px/28px system-ui;border-radius:50%}
+#guide37 p{margin:12px 18px;color:#27435a;font:500 14px/1.45 system-ui}
+#guide37 .demo37{display:flex;align-items:center;justify-content:center;gap:8px;background:#e1f5f8;color:#03545c;padding:12px;font:bold 14px system-ui}
+#guide37 .demo37 b{display:block;padding:6px 10px;border-radius:10px;background:white;box-shadow:0 2px 3px #1232}
+#guide37 .demo37 span{font-size:21px}
+#guide37 .actions37{display:flex;gap:7px;position:sticky;bottom:0;background:#f6fcff;padding:10px 15px 15px}
+#guide37 button{cursor:pointer;border:none;background:#deefef;color:#0f4351;padding:11px 10px;font:bold 15px system-ui;min-height:44px;border-radius:12px}
+#guide37 button:last-child{background:#007371;color:#fff;flex:1}
+@media(prefers-reduced-motion:no-preference){.demo37 span{animation:move37 1.15s infinite alternate}.demo37 b:last-child{animation:light37 1.15s infinite alternate}}
+@keyframes move37{from{transform:translateX(-4px)}to{transform:translateX(4px)}}@keyframes light37{to{background:#a2f1df;box-shadow:0 0 0 3px #00837266}}
+@media(max-width:540px){#hud3 .top3{gap:4px;padding-inline:5px;flex-wrap:wrap}#hud3 .top3 .chip{font-size:9px;padding:6px 4px;letter-spacing:0}#hud3 .top3 .chip b{font-size:16px}#hud3 .top3 .chip i{width:5px;height:5px}#hud3 .top3 .pausebtn,#hud3 .top3 .guideKey37{width:36px;min-width:36px;flex:0 0 36px;min-height:39px}#sbar{gap:5px;padding-inline:5px}#sbar .st b{font-size:13px}#sbar .st small{font-size:10px}}
+@media(max-height:480px){#guide37 .head37{padding:9px 15px}#guide37 .demo37{padding:6px}#guide37 li{margin:5px 0}#guide37 .actions37{padding:5px 12px}}
+</style>
+<dialog id="guide37" aria-labelledby="heading37"><div class="head37"><small id="sub37"></small><h2 id="heading37"></h2></div><div class="demo37" aria-hidden="true"><b></b><span>➜</span><b></b><span>➜</span><b></b></div><ol></ol><p id="device37"></p><p id="status37"></p><div class="actions37"><button type="button" id="skip37">Langkau</button><button type="button" id="ok37">Faham, mula bermain!</button></div></dialog>
 <script>
 {
 const {THREE,EffectComposer,RenderPass,UnrealBloomPass,OutputPass}=window.V3||{};
@@ -4550,7 +4575,7 @@ const Q={
 const LEVELS=[
  {title:"Pinggan Sihat",nota:"Nota 2.1 · Apa ada di atas pinggan?",sp:"SP 2.1.1 – 2.1.4",room:"Kantin & Dapur",
   brief:"Kafe rehat sekolah mahu hidangan yang <b>seimbang</b> dan <b>selamat</b>. Panduan <b>Suku Suku Separuh</b>: suku bijirin atau ubi, suku protein, separuh sayur dan buah, serta air kosong.",
-  list:["Sediakan 2 Pinggan Sihat ikut slip pesanan","Isih amalan keselamatan makanan dan sanitasi","Pilih papan pemotong yang selamat"],
+  list:["Sediakan dua Pinggan Sihat mengikut slip pesanan","Isih amalan keselamatan makanan dan sanitasi","Pilih papan pemotong yang selamat"],
   steps:[{type:"kantin"},Q.sanKes,{type:"scene",build:"papan"},Q.separuh]},
  {title:"Pasar & Kos",nota:"Nota 2.2 · Menu sesuai, kos diketahui",sp:"SP 2.2.1 – 2.2.6",room:"Pasar Pagi",
   brief:"Anda perlu menyediakan <b>4 sandwic</b> dengan bajet <b>RM8.00</b>. Pilih bahan yang sesuai dengan keperluan pemakan, kemudian kira <b>kos sehidangan</b>.",
@@ -4558,11 +4583,11 @@ const LEVELS=[
   steps:[{type:"market"},{type:"kos"},{type:"scene",build:"alat"},Q.resipi,Q.arvr]},
  {title:"Studio Promosi",nota:"Nota 2.3 · Dari dapur ke skrin",sp:"SP 2.3.1 – 2.3.5",room:"Studio Foto",
   brief:"Iklan yang baik menunjukkan <b>hidangan sebenar</b>, nama menu dan maklumat yang <b>tepat</b>. Ambil gambar sendiri dan elakkan janji yang tidak dapat dibuktikan.",
-  list:["Susun langkah penyediaan hidangan","Ambil foto sendiri pada sudut terbaik","Bina poster yang jujur dan beretika"],
+  list:["Susun langkah penyediaan hidangan","Ambil tiga foto hidangan dalam permainan","Bina poster yang jujur dan beretika"],
   steps:[Q.langkah,{type:"photo"},{type:"scene",build:"poster"},Q.hakcipta]},
  {title:"Makmal Inovasi",nota:"Nota 2.4 · Inovasi untuk waktu rehat",sp:"SP 2.4.1",room:"Makmal Inovasi",
   brief:"<b>Masalah:</b> inti sandwic kerap terjatuh sewaktu dimakan. Inovasi boleh mengubah <b>saiz, bentuk atau cara menghidang</b>. Gunakan AI dengan beretika dan uji idea secara <b>adil</b>.",
-  list:["Tulis arahan AI yang baik","Uji dua bentuk sandwic secara adil","Semak dakwaan kesihatan daripada AI"],
+  list:["Pilih arahan yang paling sesuai untuk AI","Uji dua bentuk sandwic secara adil","Semak dakwaan kesihatan daripada AI"],
   steps:[Q.aiArahan,{type:"scene",build:"ujian"},Q.dakwaan]},
  {title:"Maklum Balas",nota:"Nota 2.5 · Dengar, banding dan perbaiki",sp:"SP 2.5.1 – 2.5.2",room:"Kafe Rehat",
   brief:"<b>Maklum balas</b> ialah pendapat pengguna tentang hasil kerja. <b>Analisis</b> bermaksud mencari pola: kira komen yang serupa dan pilih perubahan yang boleh diuji semula.",
@@ -4590,7 +4615,7 @@ async function api(action,data={}){
  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),20000);
  try{
   const r=action==="top"?await fetch(SCRIPT_URL+"?g="+GAME_ID+"&n=10",{signal:ctl.signal}):await fetch(SCRIPT_URL,{method:"POST",signal:ctl.signal,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,game:GAME_ID,...data})});
-  const txt=await r.text();try{return JSON.parse(txt)}catch(e){throw new Error("Pelayan Google Sheet tidak memberi jawapan yang betul")}
+  const txt=await r.text();try{return JSON.parse(txt)}catch(e){throw new Error("Pelayan Google Sheets tidak memberikan jawapan yang betul")}
  }catch(e){if(e.name==="AbortError")throw new Error("Sambungan terlalu perlahan");throw e}
  finally{clearTimeout(to)}
 }
@@ -4690,9 +4715,42 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 const rm=v=>"RM"+v.toFixed(2);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const COMBO={2:"SEDAP!",3:"MANTAP!",4:"CHEF HEBAT!",5:"JUARA DAPUR!",7:"LEGENDA SAJI!"};
+const COMBO={2:"SEDAP!",3:"MANTAP!",4:"CEF HEBAT!",5:"JUARA DAPUR!",7:"LEGENDA SAJI!"};
 
 /* ======================= KEADAAN ======================= */
+const guide37=document.getElementById('guide37');
+const helpSteps37=[["Baca pesanan dan semak alahan pelanggan.","Seret makanan ke ruang yang sesuai, atau pilih makanan kemudian pilih ruangnya.","Lengkapkan pinggan dan minuman. Tekan Hidang dan teruskan ke pesanan seterusnya."],["Pilih bahan untuk empat sandwic. Semak alahan dan had RM8.00.","Bahagikan jumlah kos bahan dengan bilangan hidangan.","Pilih alat mengikut fungsinya. Jawab soalan tentang resipi dan promosi."],["Susun langkah penyediaan mengikut urutan.","Tunggu bingkai hijau, kemudian tekan butang kamera. Ambil tiga foto dalam permainan.","Pilih gambar, slogan dan maklumat yang tepat untuk poster. Semak hak penggunaan gambar."],["Pilih arahan AI yang menerangkan masalah dan syarat reka bentuk.","Pilih cara menjalankan ujian yang adil. @ kedua-dua sandwic satu demi satu.","Bandingkan hasil ujian dan semak dakwaan AI."],["Baca komen dan pilih kotak hidangan, promosi atau inovasi.","Bahagikan bilangan komen yang berkaitan dengan jumlah komen, kemudian darab dengan 100.","Pilih penambahbaikan dan kesimpulan berdasarkan data."]],flow37=["Pilih|Letak|Hidang","Beli|Kira|Pilih alat","Susun|Foto|Poster","Arahan|Uji|Semak","Isih|Kira|Baiki"];
+let wait37=0,held37=0,begin37=null;
+function now37(){return (wait37||performance.now())-held37}
+function open37(start){
+ if(guide37.open)return;
+ const i=G.lv,touch=matchMedia('(pointer: coarse), (max-width: 700px)').matches,tap=touch?'Ketik':'Klik';
+ begin37=start||null;
+ if(!start){wait37=performance.now();}
+ $('sub37').textContent=(start?'CARA BERMAIN':'BANTUAN')+'   •   PERINGKAT '+(i+1)+' / 5';
+ $('heading37').textContent=LEVELS[i].title;
+ const demo=flow37[i].split('|');
+ guide37.querySelectorAll('b').forEach((b,j)=>b.textContent=demo[j]);
+ const list=guide37.querySelector('ol');list.replaceChildren();
+ helpSteps37[i].forEach(t=>{const li=document.createElement('li');li.textContent=t.replace('@',tap);list.append(li)});
+ $('device37').textContent=(touch?'Ketik pilihan pada skrin.':'Klik pilihan dengan tetikus.')+(i===0?' Semak bahagian pinggan yang belum diisi sebelum menekan Hidang.':' Baca arahan pada slip atau kad sebelum membuat pilihan.');
+ $('status37').textContent=start?'Tekan ? semasa bermain untuk melihat panduan ini semula.':'Masa untuk membaca bantuan tidak dikira. Skor tidak ditolak.';
+ $('ok37').textContent=start?'Faham, mula bermain!':'Sambung bermain';
+ $('skip37').hidden=!start;
+ guide37.showModal();$('ok37').focus({preventScroll:true});guide37.scrollTop=0;
+}
+function close37(cancel){
+ if(!guide37.open)return;
+ const begin=begin37;begin37=null;
+ if(wait37){const elapsed=performance.now()-wait37;held37+=elapsed;G.t0+=elapsed;wait37=0}
+ guide37.close();if(begin&&!cancel)begin();
+}
+$('skip37').onclick=$('ok37').onclick=()=>close37(false);
+guide37.oncancel=e=>{e.preventDefault();close37(true)};
+document.querySelectorAll('.top3,.qhead,#sbar,#form').forEach(row=>{
+ const b=document.createElement('button');b.type='button';b.className='guideKey37';b.setAttribute('aria-label','Bantuan permainan');b.title='Cara bermain';b.textContent='?';b.onclick=()=>open37(null);
+ if(row.id==='form')row.prepend(b);else row.appendChild(b);
+});
 const G={mode:"ui",player:null,pin:"",role:"Murid",lv:0,step:0,score:0,combo:0,right:0,total:0,t0:0,shot:null,market:null};
 function paintScore(){document.querySelectorAll(".scv").forEach(e=>e.textContent=G.score);$("sVal").textContent=G.score}
 function correct(el,speed=0,extra=0,x,y){G.right++;G.total++;G.combo++;const m=G.combo>=5?2:G.combo>=3?1.5:1;const p=Math.round(100*m+50*Math.max(0,Math.min(1,speed)))+extra;G.score+=p;paintScore();floatAt(el,"+"+p,null,x,y);
@@ -4709,14 +4767,14 @@ $("inPin").oninput=e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,4
 $("loginBtn").onclick=async()=>{
  ac();const err=$("loginErr");err.textContent="";
  const nama=$("inName").value.replace(/\s+/g," ").trim(),kelas=role==="Murid"?$("inKelas").value.replace(/\s+/g," ").trim():role,pin=$("inPin").value;
- if(nama.length<2){err.textContent="Sila masukkan nama (sekurang-kurangnya 2 huruf).";return}
- if(!kelas){err.textContent="Sila masukkan kelas.";return}
- if(!/^\d{4}$/.test(pin)){err.textContent="PIN mesti 4 nombor.";return}
+ if(nama.length<2){err.textContent="Sila masukkan nama samaran (sekurang-kurangnya 2 huruf).";return}
+ if(!kelas){err.textContent="Masukkan kod kelas atau jana kod sendiri.";return}
+ if(!/^\d{4}$/.test(pin)){err.textContent="PIN mesti terdiri daripada 4 digit.";return}
  const b=$("loginBtn");b.disabled=true;b.textContent="⏳ Menyemak...";
  try{const r=await api("login",{nama,kelas,pin,peranan:role});
   if(!r.ok){err.textContent=r.error||"Gagal log masuk.";return}
   await session19(nama,kelas);G.player=r.player;G.pin=pin;G.role=role;
-  $("inPin").value="";sfx.good();flushPending();openMap(r.baru?"Selamat datang ke Dapur Saji, cef baharu! Mulakan Peringkat 1.":(G.player.open>5?"Selamat kembali! Semua peringkat selesai. Main semula untuk tambah skor.":"Selamat kembali! Sambung di peringkat "+G.player.open+"."));
+  $("inPin").value="";sfx.good();flushPending();openMap(r.baru?"Selamat datang ke Dapur Saji, cef baharu! Mulakan Peringkat 1.":(G.player.open>5?"Selamat kembali! Semua peringkat selesai. Main semula untuk tambah skor.":"Selamat kembali! Sambung pada peringkat "+G.player.open+"."));
  }catch(e){err.textContent="Tiada sambungan ke pangkalan data. Semak internet dan cuba lagi."}
  finally{b.disabled=false;b.textContent="Masuk ke dapur"}
 };
@@ -4748,7 +4806,7 @@ function openIntro(i){
  show("intro");
 }
 $("inBack").onclick=()=>{sfx.tap();openMap()};
-$("inGo").onclick=()=>{sfx.tap();startLevel()};
+$("inGo").onclick=()=>{sfx.tap();open37(()=>startLevel())};
 function startLevel(){G.step=0;G.score=0;G.combo=0;G.right=0;G.total=0;G.t0=Date.now();G.shot=null;G.market=null;paintScore();next()}
 function next(){
  const L=LEVELS[G.lv];if(G.step>=L.steps.length)return finishLevel();
@@ -4761,7 +4819,7 @@ function go2d(fn){G.mode="ui";hideHud();if(!menuBg())stop3d();fn()}
 
 /* ======================= SOALAN 2D ======================= */
 let tRAF=null;
-function startTimer(bar,secs,onEnd){stopTimer();let el=0,prev=performance.now(),last=-1;const loop=now=>{if(!document.hidden)el+=Math.min(100,now-prev);prev=now;const f=1-el/(secs*1000);bar.style.transform="scaleX("+Math.max(0,f)+")";const left=Math.ceil(f*secs);if(left<=5&&left>0&&left!==last){last=left;sfx.tick()}if(f<=0){tRAF=null;onEnd();return}tRAF=requestAnimationFrame(loop)};tRAF=requestAnimationFrame(loop);return()=>Math.max(0,1-el/(secs*1000))}
+function startTimer(bar,secs,onEnd){stopTimer();let el=0,prev=performance.now(),last=-1;const loop=now=>{if(!wait37&&!document.hidden)el+=Math.min(100,now-prev);prev=now;const f=1-el/(secs*1000);bar.style.transform="scaleX("+Math.max(0,f)+")";const left=Math.ceil(f*secs);if(left<=5&&left>0&&left!==last){last=left;sfx.tick()}if(f<=0){tRAF=null;onEnd();return}tRAF=requestAnimationFrame(loop)};tRAF=requestAnimationFrame(loop);return()=>Math.max(0,1-el/(secs*1000))}
 function stopTimer(){if(tRAF)cancelAnimationFrame(tRAF);tRAF=null}
 function runQ(st){G.curQ=st;
  show("quiz");$("qTag").textContent=st.tag;$("qText").textContent=st.q;const c=$("qCase");if(st.case){c.hidden=false;c.innerHTML=st.case}else c.hidden=true;
@@ -4770,7 +4828,7 @@ function runQ(st){G.curQ=st;
  const frac=startTimer($("qTimer"),50,()=>pick(-1,null));
  function pick(oi,b){if(done)return;done=true;const sp=frac();stopTimer();btns.forEach(x=>{x.b.classList.add("done");if(x.oi===st.a)x.b.classList.add("good")});
   if(oi===st.a){correct(b,sp,st.integrity?50:0);if(st.integrity)setTimeout(()=>banner("INTEGRITI +50","JUJUR ITU HEBAT",true),COMBO[G.combo]?1400:250);ex.className="explain on"}
-  else{if(b)b.classList.add("bad");wrong(b||$("qText"));ex.className="explain on badx";if(oi===-1)ex.textContent="⏱ Masa tamat! "}
+  else{if(b)b.classList.add("bad");wrong(b||$("qText"));ex.className="explain on badx";ex.textContent=oi===-1?"⏱ Masa tamat! ":"Belum tepat. "}
   ex.textContent+=st.ex;$("qNext").hidden=false;setTimeout(()=>$("qNext").scrollIntoView({block:"nearest",behavior:"smooth"}),50)}
 }
 $("qNext").onclick=()=>{sfx.tap();next()};
@@ -5149,7 +5207,7 @@ canvas.addEventListener("pointermove",e=>{if(W&&W.ptr&&G.mode==="3d"){W.ptr.move
 /* ---------- Gelung ---------- */
 let busy3=false,frames=0,fpsT=0,fpsWarm=0,fpsChecked=false,shotReq=null;
 function tick(){
- if(!running)return;requestAnimationFrame(tick);
+ if(!running)return;requestAnimationFrame(tick);if(wait37){clock.getDelta();return}
  const dt=Math.min(.1,clock.getDelta()),t=clock.elapsedTime;
  if(BG[bgName]&&BG[bgName].userData.tick)BG[bgName].userData.tick(t);
  if(W){const list=W.anims;W.anims=[];for(const f of list){let done=false;try{done=f(t,dt)}catch(e){console.warn(e);done=true}if(!done)W.anims.push(f)}W.items.forEach(it=>{const goal=(it.sel?.16:it.hover&&it.enabled?.07:0)+(it.bob?Math.sin(t*3+it.root.position.x*2)*.025:0);it.lift.position.y+=(goal-it.lift.position.y)*Math.min(1,dt*10)})}
@@ -5194,25 +5252,25 @@ function hint(t){$("hint3").textContent=t;const k=$("khint");if(k)k.textContent=
 let hintT;function tip(t,ms=2600){hint(t);clearTimeout(hintT);const base=ST&&ST.hint||"";hintT=setTimeout(()=>hint(base),ms)}
 function startStep(o){
  if(ST)clearInterval(ST.iv);ST={left:o.time||0,tasks:o.tasks,done:0,ended:false,iv:null,hint:o.hint||""};hud(o);hint(ST.hint);
- if(o.time)ST.iv=setInterval(()=>{if(busy3||ST.ended||document.hidden)return;ST.left--;$("tVal").textContent=ST.left;$("tChip").classList.toggle("low",ST.left<=10);if(ST.left<=10&&ST.left>0)sfx.tick();if(ST.left<=0)endStep(true)},1000);
+ if(o.time)ST.iv=setInterval(()=>{if(wait37||busy3||ST.ended||document.hidden)return;ST.left--;$("tVal").textContent=ST.left;$("tChip").classList.toggle("low",ST.left<=10);if(ST.left<=10&&ST.left>0)sfx.tick();if(ST.left<=0)endStep(true)},1000);
  G.mode="3d";show("none");start3d();
 }
 function taskDone(){if(!ST||ST.ended)return;ST.done++;const d=$("pDots").children;if(d[ST.done-1])d[ST.done-1].className="y";$("pVal").textContent=ST.done+"/"+ST.tasks;if(ST.done>=ST.tasks)setTimeout(()=>endStep(false),900)}
 function endStep(timeout){
  if(!ST||ST.ended)return;ST.ended=true;clearInterval(ST.iv);busy3=true;$("choice").classList.remove("on");
  const miss=ST.tasks-ST.done;
- if(!miss){const bonus=ST.left*3;if(bonus){G.score+=bonus;paintScore()}banner("SIAP!",bonus?"BONUS MASA +"+bonus:"HEBAT, CHEF!",true);sfx.bell()}
+ if(!miss){const bonus=ST.left*3;if(bonus){G.score+=bonus;paintScore()}banner("SIAP!",bonus?"BONUS MASA +"+bonus:"HEBAT, CEF!",true);sfx.bell()}
  else{G.total+=miss;G.combo=0;banner("MASA TAMAT",miss+" TUGASAN TERTINGGAL");sfx.bad()}
  if(W&&W.onEnd)W.onEnd();
  setTimeout(()=>{hideHud();next()},miss?2300:1700);
 }
 function askChoice(c,cb){
  busy3=true;G.curChoice=c;document.body.classList.add('asking');if(W&&W.refit)W.refit();const box=$("choice");$("cTag").textContent=c.tag||"Pilih";$("cText").textContent=c.q;const ex=$("cExplain");ex.className="explain";ex.textContent="";$("cNext").hidden=true;
- const opts=$("cOpts");opts.innerHTML="";let done=false;const t0=performance.now();
+ const opts=$("cOpts");opts.innerHTML="";let done=false;const t0=now37();
  const btns=shuffle(c.opts.map((t,i)=>i)).map((oi,k)=>{const b=document.createElement("button");b.className="opt";b.innerHTML='<span class="k">'+"ABCD"[k]+'</span><span></span>';b.lastChild.textContent=c.opts[oi];
-  b.onclick=()=>{if(done)return;done=true;const sp=1-(performance.now()-t0)/20000;btns.forEach(x=>{x.b.classList.add("done");if(x.oi===c.a)x.b.classList.add("good")});const ok=oi===c.a;
+  b.onclick=()=>{if(done)return;done=true;const sp=1-(now37()-t0)/20000;btns.forEach(x=>{x.b.classList.add("done");if(x.oi===c.a)x.b.classList.add("good")});const ok=oi===c.a;
    if(ok){correct(b,sp,c.integrity?50:0);if(c.integrity)setTimeout(()=>banner("INTEGRITI +50","JUJUR ITU HEBAT",true),300);ex.className="explain on"}else{b.classList.add("bad");wrong(b);ex.className="explain on badx"}
-   ex.textContent=c.ex;if(c.onPick)c.onPick(oi,ok);$("cNext").hidden=false;$("cNext").onclick=()=>{sfx.tap();box.classList.remove("on");document.body.classList.remove('asking');if(W&&W.refit&&!W.noRefit)W.refit();setTimeout(()=>{busy3=false;cb&&cb(ok,oi)},250)}};
+   ex.textContent=(ok?"":"Belum tepat. ")+c.ex;if(c.onPick)c.onPick(oi,ok);$("cNext").hidden=false;$("cNext").onclick=()=>{sfx.tap();box.classList.remove("on");document.body.classList.remove('asking');if(W&&W.refit&&!W.noRefit)W.refit();setTimeout(()=>{busy3=false;cb&&cb(ok,oi)},250)}};
   opts.appendChild(b);return{oi,b}});
  box.classList.add("on");
 }
@@ -5221,7 +5279,7 @@ function sheet(tag,title,body,choices,onPick){$("shTag").textContent=tag;$("shTi
 $("pauseBtn").onclick=()=>{if(G.mode!=="3d"||!ST||ST.ended)return;sfx.tap();const was=busy3;busy3=true;
  sheet("Permainan dihentikan sementara","Rehat sekejap","Pemasa berhenti buat sementara. Keluar ke menu tidak menyimpan skor peringkat ini.",["▶ Sambung",soundOn?"🔇 Matikan bunyi":"🔊 Hidupkan bunyi","⏏ Keluar ke menu"],k=>{
   if(k===0){busy3=was;return}if(k===1){soundOn=!soundOn;paintMute();busy3=was;return}ST.ended=true;clearInterval(ST.iv);hideHud();openMap("Peringkat dihentikan. Anda boleh cuba semula bila-bila masa.")})};
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&G.mode==="3d"&&ST&&!ST.ended&&!$("sheet").classList.contains("on")&&!$("choice").classList.contains("on"))$("pauseBtn").click()});
+document.addEventListener("visibilitychange",()=>{if(!guide37.open&&document.hidden&&G.mode==="3d"&&ST&&!ST.ended&&!$("sheet").classList.contains("on")&&!$("choice").classList.contains("on"))$("pauseBtn").click()});
 
 /* ---------- Pengurus langkah 3D ---------- */
 const STAGES={};
@@ -5250,7 +5308,7 @@ function plateGuide(r){const t=tex(512,512,(g,w,h)=>{g.translate(w/2,h/2);g.stro
  const m=new THREE.Mesh(new THREE.CircleGeometry(r*.72,48),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,toneMapped:false}));m.rotation.x=-Math.PI/2;m.position.y=.074;m.userData.noTap=true;return m}
 STAGES.plate=()=>{
  newStage("kitchen");
- const tickets=[{no:"MEJA 1",text:"Satu <b>Pinggan Sihat</b> bersama minuman yang sihat.",allergy:false},{no:"MEJA 2",text:"Pinggan Sihat. <b style='color:#c7401c'>⚠ Pelanggan alah makanan laut.</b>",allergy:true}];
+ const tickets=[{no:"MEJA 1",text:"Satu <b>Pinggan Sihat</b> bersama minuman yang sihat.",allergy:false},{no:"MEJA 2",text:"Pinggan Sihat. <b style='color:#c7401c'>⚠ Pelanggan mempunyai alahan terhadap makanan laut.</b>",allergy:true}];
  let ti=0,have={},plate=null,lock=false,plateZ=-1.2;W.refit0=1;
  const SLOT={bijirin:[-.3,-.3],protein:[.3,-.28],sayur:[-.28,.3],buah:[.3,.3]};
  const needs=()=>[{t:"Bijirin/ubi",ok:have.bijirin},{t:"Protein",ok:have.protein},{t:"Sayur",ok:have.sayur},{t:"Buah",ok:have.buah},{t:"Air kosong",ok:have.air},...(tickets[ti].allergy?[{t:"Tiada makanan laut",warn:true}]:[])];
@@ -5262,7 +5320,7 @@ STAGES.plate=()=>{
   const bad=(m)=>{wrong3(it);tip("✗ "+m,3200)};
   if(cat==="x")return bad("Kerepek ialah makanan ringan. Ia bukan sebahagian Pinggan Sihat.");
   if(cat==="manis")return bad(it.name+" tinggi gula. Lengkapkan hidangan dengan air kosong.");
-  if(t.allergy&&laut)return bad("Pelanggan alah makanan laut! Pilih sumber protein lain.");
+  if(t.allergy&&laut)return bad("Pelanggan mempunyai alahan terhadap makanan laut! Pilih sumber protein selain makanan laut.");
   if(have[cat])return bad(cat==="bijirin"?"Suku bijirin sudah diisi. Seimbangkan pinggan.":cat==="protein"?"Suku protein sudah diisi.":cat==="air"?"Air kosong sudah ada.":"Separuh pinggan perlukan sayur SERTA buah. Tambah "+(cat==="sayur"?"buah":"sayur")+" pula.");
   have[cat]=true;correct3(it);sfx.plop();
   const f=F[id]();const wp=new THREE.Vector3();it.model.getWorldPosition(wp);f.position.copy(wp).setY(.25);f.scale.setScalar(1.05);W.group.add(f);
@@ -5288,7 +5346,7 @@ STAGES.papan=()=>{
  const bet=F.betik();bet.position.set(0,0,.85);bet.scale.setScalar(1.8);W.group.add(bet);
  const kn=F.pisau();kn.scale.setScalar(1.6);kn.position.set(.6,0,1.0);kn.rotation.y=.3;W.group.add(kn);
  const lb=label("Betik untuk dihidang",{h:.15,below:true});lb.position.set(0,.02,1.08);W.group.add(lb);
- ticket("ARAHAN CHEF","KEBERSIHAN","Potong <b>betik</b> untuk dihidang terus kepada pelanggan. Papan merah baru digunakan untuk <b>ayam mentah</b>.",[{t:"Pilih papan pemotong"}]);
+ ticket("ARAHAN CEF","KEBERSIHAN","Potong <b>betik</b> untuk dihidangkan terus kepada pelanggan. Papan merah baru digunakan untuk <b>ayam mentah</b>.",[{t:"Pilih papan pemotong"}]);
  function tapBoard(it){if(stage!==0||busy3)return;
   if(it===red){wrong3(it);tip("✗ Kuman daripada ayam mentah boleh berpindah kepada buah. Asingkan papan!",3400);return}
   stage=1;correct3(it);paintNeeds([{t:"Papan hijau",ok:true}]);
@@ -5318,12 +5376,12 @@ STAGES.market=()=>{
   list.forEach(([id,name,price,why,mk])=>{const holder=new THREE.Group();mesh(new THREE.BoxGeometry(.62,.08,.5),M(0xc49a6c,{roughness:.8}),0,.04,0,holder);const f=mk();f.position.y=.08;f.scale.setScalar(1.2);holder.add(f);
    items.push(addItem(holder,0,0,{name,label:name+"\n"+rm(price),labY:.62,hit:.4,lab:{h:.22,mw:1.12},data:{id,cat,price,why,mk},onTap:tapItem}))})});
  const needs=()=>[{t:"Roti",ok:picked.ROTI},{t:"Inti",ok:picked.INTI},{t:"Sayur",ok:picked.SAYUR}];
- ticket("PESANAN KANTIN","4 SANDWIC","Bajet <b>RM8.00</b> untuk 4 hidangan. Pilih <b>roti tinggi serat</b>. ⚠ Seorang pelanggan <b>alah telur</b>.",needs());
+ ticket("PESANAN KANTIN","4 SANDWIC","Bajet <b>RM8.00</b> untuk 4 hidangan. Pilih <b>roti tinggi serat</b>. ⚠ Seorang pelanggan <b>mempunyai alahan terhadap telur</b>.",needs());
  $("mVal").textContent=rm(0);
  function tapItem(it){if(busy3)return;const {cat,price,why,id}=it.data;
   const bad=m=>{wrong3(it);tip("✗ "+m,3600)};
-  if(why==="serat")return bad("Pesanan minta roti tinggi serat. Roti bijirin penuh membekalkan lebih banyak serat.");
-  if(why==="alah")return bad("Seorang pelanggan alah telur. Pilih inti lain.");
+  if(why==="serat")return bad("Pelanggan meminta roti yang tinggi serat. Roti bijirin penuh membekalkan lebih banyak serat.");
+  if(why==="alah")return bad("Seorang pelanggan mempunyai alahan terhadap telur. Cuba lagi. Pilih inti tanpa telur.");
   if(why==="bajet")return bad("Ayam RM5.50 + roti RM2.00 + sayur sekurang-kurangnya RM1.00 = RM8.50. Melebihi bajet RM8.00!");
   if(total+price>8.0001)return bad("Melebihi bajet RM8.00!");
   picked[cat]=true;picks.push([it.name,price]);total+=price;correct3(it);sfx.coin();$("mVal").textContent=rm(total);paintNeeds(needs());
@@ -5336,7 +5394,7 @@ STAGES.market=()=>{
    list.forEach((_,k)=>{const it=items.find(x=>x.name===list[k][1]);it.root.position.set((k-(list.length-1)/2)*sx+(ci===0?-sx/2:0),0,z)})});
   basket.position.set(sx,0,-1.1);frame(portrait?0:-.5,-1.1+sz,portrait?3*sx+.6:3*sx+1.8,2*sz+1.3,{snap})};
  W.onEnd=()=>{if(!G.market||G.market.picks.length<3){G.market=null}};
- startStep({time:50,tasks:3,label:"BAHAN",money:true,hint:"Ketik bahan untuk dimasukkan ke dalam bakul"});
+ startStep({time:50,tasks:3,label:"BAHAN",money:true,hint:"Pilih bahan untuk memasukkannya ke dalam bakul"});
 };
 STAGES.alat=()=>{
  newStage("kitchen");
@@ -5367,12 +5425,12 @@ STAGES.photo=()=>{
  let ang=Math.PI*.8,shots=[],busyShot=false;
  W.anims.push((t,dt)=>{if(!busy3&&ST&&!ST.ended)ang+=dt*1.25;spin.rotation.y=ang;const d=Math.atan2(Math.sin(ang),Math.cos(ang));const good=Math.abs(d)<.38;
   $("finder").classList.toggle("good",good);$("finderMsg").textContent=good?"SUDUT TERBAIK!":"TUNGGU…";W.good=good;W.dev=Math.abs(d)});
- ticket("STUDIO FOTO","FOTO SENDIRI","Ambil <b>foto sendiri</b> hidangan sebenar. Tekan butang apabila <b>nama menu menghadap kamera</b> (bingkai hijau).",[{t:"3 keping foto"}]);
+ ticket("STUDIO FOTO","FOTO SENDIRI","Ambil <b>tiga foto hidangan dalam permainan</b>. Tekan butang kamera setiap kali bingkai bertukar hijau.",[{t:"3 keping foto"}]);
  const take=()=>{if(busyShot||busy3||!ST||ST.ended||shots.length>=3)return;busyShot=true;const good=W.good,dev=W.dev;sfx.shutter();
   shotReq=()=>{let url=null;try{const r=$("finder").getBoundingClientRect(),s=R.domElement.width/innerWidth,c=document.createElement("canvas");c.width=320;c.height=400;
    c.getContext("2d").drawImage(R.domElement,r.left*s,r.top*s,r.width*s,r.height*s,0,0,320,400);url=c.toDataURL("image/jpeg",.85)}catch(e){}
    flash("white");shots.push({url,good,dev});const im=document.createElement("img");if(url)im.src=url;$("shots").appendChild(im);
-   if(good){correct(null,1-dev/.38,0,innerWidth/2,innerHeight*.3);burst(new THREE.Vector3(0,.5,0),0xffffff,14)}else{wrong(null,innerWidth/2,innerHeight*.3);tip("✗ Nama menu tidak menghadap kamera. Tunggu bingkai hijau.",2400)}
+   if(good){correct(null,1-dev/.38,0,innerWidth/2,innerHeight*.3);burst(new THREE.Vector3(0,.5,0),0xffffff,14)}else{wrong(null,innerWidth/2,innerHeight*.3);tip("✗ Nama menu tidak menghadap kamera. Tunggu sehingga bingkai bertukar hijau.",2400)}
    paintNeeds([{t:shots.length+"/3 foto",ok:shots.length>=3}]);taskDone();busyShot=false;
    if(shots.length>=3)pickBest()}};
  function pickBest(){const ok=shots.filter(s=>s.good&&s.url).sort((a,b)=>a.dev-b.dev);const best=ok[0]||shots.filter(s=>s.url).pop();G.shot=best?best.url:null;
@@ -5440,7 +5498,7 @@ STAGES.ujian=()=>{
  W.refit=snap=>frame(0,.05,2.4,1,{snap,h:.6});
  startStep({time:0,tasks:4,label:"UJIAN",hint:""});
  setTimeout(()=>askChoice({tag:"Ujian adil",q:"Sebelum menguji, berapa banyak inti perlu diletakkan dalam kedua-dua bentuk?",opts:["Sama banyak, contohnya 30 g setiap satu","Bentuk A 50 g dan bentuk B 10 g supaya perbezaan lebih jelas","Ikut suka, tidak penting"],a:0,
-  ex:"Gunakan kuantiti inti yang sama supaya perbandingan adil. Hanya bentuk yang berbeza."},()=>{stage=1;A.enabled=B.enabled=true;A.bob=B.bob=true;tk();taskDone();hint("Ketik setiap sandwic untuk uji gigitan")}),900);
+  ex:"Gunakan kuantiti inti yang sama supaya perbandingan adil. Hanya bentuk yang berbeza."},()=>{stage=1;A.enabled=B.enabled=true;A.bob=B.bob=true;tk();taskDone();hint("Pilih setiap sandwic untuk menjalankan ujian gigitan")}),900);
 };
 
 /* ===================================================================
@@ -5654,7 +5712,7 @@ STAGES.kantin=()=>{
  const PR=.82,SLOT={bijirin:[-.33,-.14],protein:[.34,-.13],sayur:[-.3,.3],buah:[.32,.3]};
  const ORDERS=window.PROTO?[{meja:"MEJA 1",text:"Sediakan satu <b>Pinggan Sihat</b> bersama <b>minuman yang sihat</b>."}]
   :[{meja:"MEJA 1",text:"Sediakan satu <b>Pinggan Sihat</b> bersama <b>minuman yang sihat</b>."},
-    {meja:"MEJA 2",text:"Satu <b>Pinggan Sihat</b> dan minuman sihat. <b style='color:#c7401c'>⚠ Pelanggan alah makanan laut.</b>",allergy:true}];
+    {meja:"MEJA 2",text:"Satu <b>Pinggan Sihat</b> dan minuman sihat. <b style='color:#c7401c'>⚠ Pelanggan mempunyai alahan terhadap makanan laut.</b>",allergy:true}];
  let oi=0,order=ORDERS[0];const placed=[];
  const have={};let sel=null,lock=false,served=false,drag=null;
  const needs=()=>[["bijirin","Bijirin"],["protein","Protein"],["sayur","Sayur"],["buah","Buah"],["air","Air kosong"]];
@@ -5732,7 +5790,7 @@ STAGES.kantin=()=>{
  function why(it,z){const {id,cat,name}=it.data,lc=name.toLowerCase();
   if(cat==="x")return"Kerepek ialah makanan ringan. Ia bukan sebahagian daripada Pinggan Sihat.";
   if(cat==="manis")return name+" tinggi gula. Pilih air kosong sebagai minuman.";
-  if(order.allergy&&it.data.laut)return"Pelanggan "+order.meja.replace("MEJA","Meja")+" alah makanan laut! Pilih sumber protein lain.";
+  if(order.allergy&&it.data.laut)return"Pelanggan di "+order.meja.replace("MEJA","Meja")+" mempunyai alahan terhadap makanan laut! Pilih sumber protein lain.";
   const want=CAT2ZONE[cat];
   if(z!==want)return cat==="air"?"Cuba letakkan air kosong di tempat minuman.":"Cuba letakkan "+lc+" di bahagian "+ZONE[want].nm+".";
   if(have[cat])return cat==="bijirin"?"Bahagian bijirin sudah diisi. Isi bahagian lain pula.":cat==="protein"?"Bahagian protein sudah diisi. Isi bahagian lain pula.":cat==="air"?"Air kosong sudah ada di atas dulang.":"Separuh pinggan perlukan sayur DAN buah. Tambah "+(cat==="sayur"?"buah":"sayur")+" pula.";
@@ -5780,7 +5838,7 @@ STAGES.kantin=()=>{
  $("fbNext").onclick=()=>{sfx.tap();$("fb3").classList.remove("on");if(!ST||ST.ended)return;
   if(oi<ORDERS.length-1){oi++;placed.forEach(g=>g.parent&&g.parent.remove(g));placed.length=0;Object.keys(have).forEach(k=>delete have[k]);
    served=false;W.zoom=false;document.body.classList.remove("kserved");serve.hidden=false;items.forEach(it=>it.dom.style.visibility="");Object.values(zl).forEach(b=>b.classList.remove("done"));
-   showOrder();ST.hint=BASE;hint(BASE);if(order.allergy)tip("⚠ Baca slip: pelanggan "+order.meja.replace("MEJA","Meja")+" alah makanan laut.",4200);W.refit();tone(1318,.4,"sine",.02);return}
+   showOrder();ST.hint=BASE;hint(BASE);if(order.allergy)tip("⚠ Baca slip: pelanggan "+order.meja.replace("MEJA","Meja")+" mempunyai alahan terhadap makanan laut.",4200);W.refit();tone(1318,.4,"sine",.02);return}
   ST.done=ST.tasks;endStep(false)};
  // ---- susun atur ----
  const PX=1.22,PZ=1.42;let TS=1,PANEL=false;
@@ -5897,7 +5955,7 @@ const k=document.getElementById('inKelas'),btn=document.getElementById('loginBtn
 k.insertAdjacentHTML('afterend','<button class="solo22" type="button">Belajar sendiri? Jana kod</button><div role="status" style="font-size:14px"></div>');
 const solo=k.nextElementSibling,info=solo.nextElementSibling;
 solo.onclick=()=>{
-if(k.value.trim()){info.textContent='Gunakan kod lama untuk sambung. Kosongkan ruangan hanya jika mahu kod baharu.';return}
+if(k.value.trim()){info.textContent='Gunakan kod asal untuk menyambung permainan. Kosongkan ruangan hanya jika mahu kod baharu.';return}
 k.value=jana22('DIRI');info.textContent='Simpan kod ini dan gunakan bersama nama samaran serta PIN yang sama untuk ketiga-tiga permainan.';k.select()
 };
 k.addEventListener('input',()=>info.textContent='');

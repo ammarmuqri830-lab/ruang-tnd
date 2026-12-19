@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>OPS BAIK PULIH · Penyiasat Muda</title>
-<meta name="claude:search" content="Permainan misi 3D dalam bahasa Melayu untuk subjek Teknologi dan Digital Tingkatan 1. Pemain log masuk dengan nama, kelas dan PIN, kemudian berjalan dalam kelas 3D mencari peralatan rosak dan menyelesaikan lima level tentang baik pulih, ujian, inovasi dan laporan. Gaya HUD permainan mudah alih dengan joystick, combo, bintang dan papan pendahulu.">
+<meta name="claude:search" content="Permainan misi 3D dalam bahasa Melayu untuk subjek Teknologi dan Digital Tingkatan 1. Pemain log masuk dengan nama, kelas dan PIN, kemudian berjalan dalam kelas 3D mencari peralatan rosak dan menyelesaikan lima peringkat tentang baik pulih, ujian, inovasi dan laporan. Gaya HUD permainan mudah alih dengan joystick, combo, bintang dan papan kedudukan.">
 <meta name="theme-color" content="#070b18">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -4243,7 +4243,7 @@ body.menu .screen .panel{background:linear-gradient(180deg,#14204ae6,#0d1533f0);
   <div class="chip" style="margin-left:auto;text-align:right">SKOR<b id="sVal">0</b></div>
   <button class="pausebtn" id="pauseBtn" aria-label="Henti seketika">II</button>
  </div>
- <div class="goal" id="goal3">Cari 7 kerosakan · cincin <b style="color:#ff8a1f">jingga</b> = kerosakan dekat!</div>
+ <div class="goal" id="goal3">Cari 7 kerosakan · cincin <b style="color:#ff8a1f">jingga</b> menandakan kerosakan berhampiran.</div>
  <div id="label3"></div>
  <div id="stick"><div id="knob"></div></div>
  <button id="act"><span class="ic">🔍</span><span class="tx">PERIKSA</span></button>
@@ -4284,8 +4284,8 @@ body.menu .screen .panel{background:linear-gradient(180deg,#14204ae6,#0d1533f0);
   <div class="roles" id="roles"><button type="button" data-r="Murid" class="sel">🎒 Murid</button><button type="button" data-r="Guru">🧑‍🏫 Guru</button><button type="button" data-r="Ibu bapa">👪 Ibu bapa</button></div>
   <label for="inName">Nama samaran</label><input autocomplete="off" id="inName" maxlength="30" placeholder="Contoh: Wira Biru">
   <div id="kelasBox"><label for="inKelas">Kod kelas atau kod sendiri</label><input autocomplete="off" id="inKelas" maxlength="20" placeholder="Kod daripada guru atau kod lama"></div>
-  <label for="inPin">PIN 4 nombor</label><input id="inPin" type="password" class="pin" maxlength="4" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="••••">
-  <div class="mute small" style="margin-top:6px">Kali pertama? Cipta PIN sendiri dan ingat. Esok masukkan nama, kelas dan PIN yang sama untuk sambung peringkat.</div>
+  <label for="inPin">PIN 4 digit</label><input id="inPin" type="password" class="pin" maxlength="4" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="••••">
+  <div class="mute small" style="margin-top:6px">Cipta PIN khas permainan. Untuk menyambung, gunakan peranan, nama samaran, kod (jika diminta) dan PIN yang sama.</div>
   <div class="err" id="loginErr"></div>
  </div>
  <button class="btn" id="loginBtn">▶ Masuk</button>
@@ -4298,7 +4298,7 @@ body.menu .screen .panel{background:linear-gradient(180deg,#14204ae6,#0d1533f0);
  <span class="tag">Peta misi · Penyiasat Muda</span>
  <div class="levels" id="levels"></div>
  <div class="status" id="mapMsg"></div>
- <div class="row"><button class="btn ghost" id="mapBoard">🏆 Pendahulu</button><button class="btn ghost" id="logout">⏏ Keluar</button></div>
+ <div class="row"><button class="btn ghost" id="mapBoard">🏆 Kedudukan</button><button class="btn ghost" id="logout">⏏ Keluar</button></div>
 </section>
 
 <!-- TAKLIMAT -->
@@ -4359,12 +4359,12 @@ body.menu .screen .panel{background:linear-gradient(180deg,#14204ae6,#0d1533f0);
  <h2 id="rTitle"></h2>
  <div class="stats"><div><b id="rScore">0</b><small>Skor</small></div><div><b id="rAcc">0%</b><small>Tepat</small></div><div><b id="rTime">0:00</b><small>Masa</small></div></div>
  <div class="status" id="saveMsg"></div>
- <div class="panel lb"><h3>🏆 PAPAN PENDAHULU</h3><ol id="lbList"></ol></div>
+ <div class="panel lb"><h3>🏆 PAPAN KEDUDUKAN</h3><ol id="lbList"></ol></div>
  <button class="btn" id="rNext">Peringkat seterusnya ▶</button>
  <div class="row"><button class="btn ghost" id="rRetry">↻ Ulang</button><button class="btn ghost" id="rMap">Peta misi</button></div>
 </section>
 
-<!-- PAPAN PENDAHULU -->
+<!-- PAPAN KEDUDUKAN -->
 <section class="screen gap" id="board">
  <span class="tag">Papan kedudukan · Jumlah skor 5 peringkat</span>
  <div class="panel lb"><h3>🏆 10 TERBAIK</h3><ol id="lbList2"></ol></div>
@@ -4381,6 +4381,31 @@ body.menu .screen .panel{background:linear-gradient(180deg,#14204ae6,#0d1533f0);
 setTimeout(()=>{if(!window.__ready){const m=document.getElementById('ldMsg');if(m)m.textContent='Ralat memuatkan. Muat semula halaman.'}},15000);
 </script>
 
+<style>
+.guideKey37{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 39px;width:39px;min-height:39px;pointer-events:auto;cursor:pointer;align-self:center;font:bold 21px system-ui;border-radius:13px;background:#e1fff9;color:#004e53;border:1px solid #52d8c6;box-shadow:0 2px 6px #00253628;padding:0}
+.qhead{gap:6px;flex-wrap:wrap}.qhead .tag{flex:1;min-width:100px;overflow-wrap:anywhere}
+#guide37{position:fixed;inset:0;margin:auto;padding:0;width:min(450px,92vw);max-width:94vw;height:fit-content;max-height:89dvh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;border:0;background:#f6fcff;border-radius:24px;color:#102944;box-shadow:0 20px 74px #00112644;text-align:left;font:500 16px/1.42 system-ui,sans-serif}
+#guide37 *{letter-spacing:normal;touch-action:pan-y}
+#guide37::backdrop{background:#031331ba}
+#guide37 .head37{background:linear-gradient(110deg,#092843,#006d74);color:white;padding:18px 22px}
+#guide37 h2{font:800 23px/1.15 system-ui;color:white;text-transform:none;margin:4px 0;text-align:left}
+#guide37 small{color:#9affef;font:bold 12px system-ui}
+#guide37 ol{list-style:none;counter-reset:step;margin:13px 18px;padding:0}
+#guide37 li{display:flex;align-items:flex-start;gap:10px;margin:10px 0;counter-increment:step}
+#guide37 li:before{content:counter(step);background:#d0f6ed;color:#025d58;flex:0 0 28px;text-align:center;font:bold 16px/28px system-ui;border-radius:50%}
+#guide37 p{margin:12px 18px;color:#27435a;font:500 14px/1.45 system-ui}
+#guide37 .demo37{display:flex;align-items:center;justify-content:center;gap:8px;background:#e1f5f8;color:#03545c;padding:12px;font:bold 14px system-ui}
+#guide37 .demo37 b{display:block;padding:6px 10px;border-radius:10px;background:white;box-shadow:0 2px 3px #1232}
+#guide37 .demo37 span{font-size:21px}
+#guide37 .actions37{display:flex;gap:7px;position:sticky;bottom:0;background:#f6fcff;padding:10px 15px 15px}
+#guide37 button{cursor:pointer;border:none;background:#deefef;color:#0f4351;padding:11px 10px;font:bold 15px system-ui;min-height:44px;border-radius:12px}
+#guide37 button:last-child{background:#007371;color:#fff;flex:1}
+@media(prefers-reduced-motion:no-preference){.demo37 span{animation:move37 1.15s infinite alternate}.demo37 b:last-child{animation:light37 1.15s infinite alternate}}
+@keyframes move37{from{transform:translateX(-4px)}to{transform:translateX(4px)}}@keyframes light37{to{background:#a2f1df;box-shadow:0 0 0 3px #00837266}}
+@media(max-width:540px){#hud3 .top3{gap:4px;padding-inline:5px;flex-wrap:wrap}#hud3 .top3 .chip{font-size:9px;padding:6px 4px;letter-spacing:0}#hud3 .top3 .chip b{font-size:16px}#hud3 .top3 .chip i{width:5px;height:5px}#hud3 .top3 .pausebtn,#hud3 .top3 .guideKey37{width:36px;min-width:36px;flex:0 0 36px;min-height:39px}#sbar{gap:5px;padding-inline:5px}#sbar .st b{font-size:13px}#sbar .st small{font-size:10px}}
+@media(max-height:480px){#guide37 .head37{padding:9px 15px}#guide37 .demo37{padding:6px}#guide37 li{margin:5px 0}#guide37 .actions37{padding:5px 12px}}
+</style>
+<dialog id="guide37" aria-labelledby="heading37"><div class="head37"><small id="sub37"></small><h2 id="heading37"></h2></div><div class="demo37" aria-hidden="true"><b></b><span>➜</span><b></b><span>➜</span><b></b></div><ol></ol><p id="device37"></p><p id="status37"></p><div class="actions37"><button type="button" id="skip37">Langkau</button><button type="button" id="ok37">Faham, mula bermain!</button></div></dialog>
 <script>
 {
 const {THREE,EffectComposer,RenderPass,UnrealBloomPass,OutputPass}=window.V3||{};
@@ -4393,10 +4418,10 @@ const Q={
   opts:["Belum tentu. Guru menilai risiko keselamatan dahulu","Ya, perabot paling banyak rosak jadi ia pasti paling berbahaya","Tidak perlu dibaiki, beli sahaja yang baharu"],a:0,
   ex:"Bilangan tidak menentukan risiko. Lampu yang rosak mungkin lebih berbahaya. Guru menilai keselamatan sebelum menetapkan keutamaan."},
  kos:{type:"q",tag:"Kaunter kos",case:"Harga contoh: skru <b>RM0.50</b> seunit, pelapik <b>RM0.40</b> seunit.",
-  q:"Model kerusi perlukan 4 skru dan 2 pelapik. Berapakah jumlah kos bahan?",opts:["RM2.80","RM2.00","RM1.80","RM3.60"],a:0,
+  q:"Model kerusi memerlukan 4 skru dan 2 pelapik. Berapakah jumlah kos bahan?",opts:["RM2.80","RM2.00","RM1.80","RM3.60"],a:0,
   ex:"Kos = kuantiti × harga seunit. 4 × RM0.50 = RM2.00, 2 × RM0.40 = RM0.80. Jumlah RM2.80."},
  urutan:{type:"order",tag:"Papan urutan kerja",q:"Susun langkah kerja baik pulih mengikut urutan yang betul.",
-  items:["Semakan keselamatan","Sediakan alat dan bahan","Baik pulih pada set simulasi","Uji fungsi"],
+  items:["Semak keselamatan","Sediakan alat dan bahan","Lakukan kerja baik pulih pada set simulasi","Uji fungsi"],
   ex:"Mulakan dengan semakan keselamatan dan akhiri dengan ujian."},
  jujur:{type:"q",tag:"Keputusan ujian pili",case:"Kriteria: <b>tiada titisan</b>.<br>Sebelum: menitis 12 titis/minit.<br>Selepas ujian pertama: <b>3 titis/minit</b>.",
   q:"Apakah keputusan yang JUJUR?",opts:["Belum lulus. Masih menitis, maklumkan kepada guru","Lulus, sebab titisan sudah berkurang daripada 12 kepada 3","Tukar kriteria kepada “kurang titisan” supaya jadi lulus"],a:0,integrity:true,
@@ -4422,19 +4447,19 @@ const Q={
 };
 const LEVELS=[
  {title:"Detektif Kerosakan",nota:"Nota 1.1 · Detektif Kerosakan Sekolah",sp:"SP 1.1.1 – 1.1.5",room:"Kelas 1 Bestari",
-  brief:"<b>Laporan masuk:</b> Kelas 1 Bestari ada peralatan rosak. Sekolah mahu merekod kerosakan <b>sebelum</b> membeli yang baharu.<br><br>🎯 Berjalan dalam kelas, <b>periksa</b> peralatan dan cari <b>7 kerosakan</b> dalam 90 saat. Rekod kategori setiap satu.",
+  brief:"<b>Laporan masuk:</b> Beberapa peralatan di Kelas 1 Bestari rosak. Sekolah mahu merekod kerosakan <b>sebelum</b> membeli yang baharu.<br><br>🎯 Berjalan dalam kelas, <b>periksa</b> peralatan dan cari <b>7 kerosakan</b> dalam 90 saat. Catat kategori bagi setiap kerosakan.",
   steps:[{type:"w3d",world:"kelas"},{type:"form"},Q.risk]},
  {title:"Pelan Bertindak",nota:"Nota 1.2 · Pelan Sebelum Bertindak",sp:"SP 1.2.1 – 1.2.6",room:"Bengkel TnD",
-  brief:"Ejen mesti tahu beza <b>alat</b> (membantu kita bekerja) dan <b>bahan</b> (dipasang pada produk).<br><br>🎯 Di Bengkel TnD: <b>ambil</b> setiap barang di atas meja dan masukkan ke <b>Kotak Alat</b> atau <b>Bekas Bahan</b>. Kemudian pergi ke <b>Kaunter Kos</b> dan <b>Papan Urutan Kerja</b>.",
+  brief:"Ejen perlu tahu perbezaan antara <b>alat</b> (membantu kita bekerja) dengan <b>bahan</b> (dipasang pada produk).<br><br>🎯 Di Bengkel TnD: <b>ambil</b> setiap barang di atas meja dan masukkan ke <b>Kotak Alat</b> atau <b>Bekas Bahan</b>. Kemudian pergi ke <b>Kaunter Kos</b> dan <b>Papan Urutan Kerja</b>.",
   steps:[{type:"w3d",world:"bengkel"}]},
  {title:"Ujian Jujur",nota:"Nota 1.3 · Uji Sebelum Membuat Keputusan",sp:"SP 1.3.1 – 1.3.3",room:"Makmal Ujian",
-  brief:"Baik pulih bertujuan <b>mengembalikan fungsi</b>. Gunakan kriteria yang sama sebelum dan selepas, dan laporkan keadaan sebenar.<br><br>🎯 Di Makmal Ujian: <b>uji</b> set simulasi pili, baca <b>papan kriteria</b> dan pilih ujian <b>kerusi</b> yang selamat.",
+  brief:"Baik pulih bertujuan <b>mengembalikan fungsi</b>. Gunakan kriteria yang sama sebelum dan selepas kerja baik pulih. Laporkan keadaan sebenar.<br><br>🎯 Di Makmal Ujian: <b>uji</b> set simulasi pili, baca <b>papan kriteria</b> dan pilih ujian <b>kerusi</b> yang selamat.",
   steps:[{type:"w3d",world:"makmal"}]},
  {title:"Inovasi + AI",nota:"Nota 1.4 · Idea Baharu dengan Bantuan AI",sp:"SP 1.4.1",room:"Bilik Inovasi",
-  brief:"Baik pulih mengembalikan fungsi asal. <b>Inovasi</b> menambah atau meningkatkan fungsi. AI boleh bantu memberi idea, tetapi jangan masukkan maklumat peribadi.<br><br>🎯 Nilai <b>4 hologram idea</b>, guna <b>Terminal AI</b> dan pergi ke <b>Stesen Ujian Bunyi</b>.",
+  brief:"Baik pulih mengembalikan fungsi asal. <b>Inovasi</b> menambah atau meningkatkan fungsi. AI boleh mencadangkan idea, tetapi jangan masukkan maklumat peribadi.<br><br>🎯 Nilai <b>4 hologram idea</b>, guna <b>Terminal AI</b> dan pergi ke <b>Stesen Ujian Bunyi</b>.",
   steps:[{type:"w3d",world:"inovasi"}]},
  {title:"Laporan Dipercayai",nota:"Nota 1.5 · Laporan yang Boleh Dipercayai",sp:"SP 1.5.1",room:"Bilik Laporan",
-  brief:"<b>Dapatan</b> ialah apa yang diperhatikan. <b>Cadangan</b> ialah apa yang boleh dicuba kemudian.<br><br>🎯 <b>Bawa</b> setiap kertas nota ke papan <b>DAPATAN</b> atau <b>CADANGAN</b>. Kemudian lengkapkan <b>Jadual Kos</b> dan <b>Meja Laporan</b>.",
+  brief:"<b>Dapatan</b> ialah apa yang diperhatikan. <b>Cadangan</b> ialah apa yang boleh dicuba kemudian.<br><br>🎯 <b>Bawa</b> setiap kertas nota ke papan <b>DAPATAN</b> atau <b>CADANGAN</b>. Kemudian lengkapkan <b>Jadual Kos</b> dan jawab soalan di <b>Meja Laporan</b>.",
   steps:[{type:"w3d",world:"laporan"}]}
 ];
 
@@ -4445,7 +4470,7 @@ async function api(action,data={}){
  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),20000);
  try{
   const r=action==="top"?await fetch(SCRIPT_URL+"?n=10",{signal:ctl.signal}):await fetch(SCRIPT_URL,{method:"POST",signal:ctl.signal,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action,...data})});
-  const txt=await r.text();try{return JSON.parse(txt)}catch(e){throw new Error("Pelayan Google Sheet tidak memberi jawapan yang betul")}
+  const txt=await r.text();try{return JSON.parse(txt)}catch(e){throw new Error("Pelayan Google Sheets tidak memberikan jawapan yang betul")}
  }catch(e){if(e.name==="AbortError")throw new Error("Sambungan terlalu perlahan");throw e}
  finally{clearTimeout(to)}
 }
@@ -4535,9 +4560,42 @@ function floatAt(el,txt,color,x,y){const f=document.createElement("div");f.class
 function flash(){const f=$("flash");f.className="";void f.offsetWidth;f.className="on";if(navigator.vibrate)navigator.vibrate(120)}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
-const COMBO={2:"DOUBLE FIX!",3:"TRIPLE FIX!",4:"MEGA PENYIASAT!",5:"UNSTOPPABLE!",7:"GODLIKE DETEKTIF!"};
+const COMBO={2:"HEBAT!",3:"CEMERLANG!",4:"PENYIASAT HEBAT!",5:"TERUSKAN!",7:"DETEKTIF TERUNGGUL!"};
 
 /* ======================= KEADAAN ======================= */
+const guide37=document.getElementById('guide37');
+const helpSteps37=[["Cari tujuh kerosakan dalam 90 saat.","@ objek untuk menghampiri dan memeriksanya secara automatik.","Pilih kategori kerosakan. Selepas pencarian, semak borang dan jawab soalan."],["@ barang di atas meja untuk mengambilnya.","Pilih Kotak Alat atau Bekas Bahan untuk meletakkan barang itu. Ulang sehingga meja kosong.","Pergi ke Kaunter Kos dan Papan Urutan Kerja."],["Pilih set simulasi pili. Bandingkan bilangan titisan sebelum dan selepas ujian.","Baca Papan Kriteria untuk menentukan keputusan ujian.","Pilih ujian kestabilan kerusi yang selamat."],["@ setiap hologram dan nilai sama ada idea itu menambah fungsi baharu.","Pilih arahan yang sesuai di Terminal AI.","Pergi ke Stesen Ujian Bunyi dan bandingkan keputusan ujian."],["Ambil satu nota pada satu masa.","Pilih Dapatan untuk hasil pemerhatian atau Cadangan untuk idea yang boleh dicuba.","Lengkapkan Jadual Kos dan jawab soalan di Meja Laporan."]],flow37=["Objek|Periksa|Kategori","Ambil|Asingkan|Kira kos","Uji|Banding|Nilai","Idea|AI|Ujian","Nota|Papan|Laporan"];
+let wait37=0,held37=0,begin37=null;
+function now37(){return (wait37||performance.now())-held37}
+function open37(start){
+ if(guide37.open)return;
+ const i=G.lv,touch=matchMedia('(pointer: coarse), (max-width: 700px)').matches,tap=touch?'Ketik':'Klik';
+ begin37=start||null;
+ if(!start){wait37=performance.now();for(const key in input.keys)input.keys[key]=false;}
+ $('sub37').textContent=(start?'CARA BERMAIN':'BANTUAN')+'   •   PERINGKAT '+(i+1)+' / 5';
+ $('heading37').textContent=LEVELS[i].title;
+ const demo=flow37[i].split('|');
+ guide37.querySelectorAll('b').forEach((b,j)=>b.textContent=demo[j]);
+ const list=guide37.querySelector('ol');list.replaceChildren();
+ helpSteps37[i].forEach(t=>{const li=document.createElement('li');li.textContent=t.replace('@',tap);list.append(li)});
+ $('device37').textContent=(touch?'Seret kayu ria maya':'Gunakan kekunci W, A, S dan D atau kekunci anak panah')+' untuk berjalan sendiri. Apabila objek disorot, tekan butang tindakan yang tertera.';
+ $('status37').textContent=start?'Tekan ? semasa bermain untuk melihat panduan ini semula.':'Masa untuk membaca bantuan tidak dikira. Skor tidak ditolak.';
+ $('ok37').textContent=start?'Faham, mula bermain!':'Sambung bermain';
+ $('skip37').hidden=!start;
+ guide37.showModal();$('ok37').focus({preventScroll:true});guide37.scrollTop=0;
+}
+function close37(cancel){
+ if(!guide37.open)return;
+ const begin=begin37;begin37=null;
+ if(wait37){const elapsed=performance.now()-wait37;held37+=elapsed;G.t0+=elapsed;wait37=0}
+ guide37.close();if(begin&&!cancel)begin();
+}
+$('skip37').onclick=$('ok37').onclick=()=>close37(false);
+guide37.oncancel=e=>{e.preventDefault();close37(true)};
+document.querySelectorAll('.top3,.qhead,#sbar,#form').forEach(row=>{
+ const b=document.createElement('button');b.type='button';b.className='guideKey37';b.setAttribute('aria-label','Bantuan permainan');b.title='Cara bermain';b.textContent='?';b.onclick=()=>open37(null);
+ if(row.id==='form')row.prepend(b);else row.appendChild(b);
+});
 const G={mode:"ui",player:null,pin:"",role:"Murid",lv:0,step:0,score:0,combo:0,right:0,total:0,t0:0,records:[]};
 function paintScore(){document.querySelectorAll(".scv").forEach(e=>e.textContent=G.score);$("sVal").textContent=G.score}
 function correct(el,speed=0,extra=0,x,y){G.right++;G.total++;G.combo++;const m=G.combo>=5?2:G.combo>=3?1.5:1;const p=Math.round(100*m+50*Math.max(0,Math.min(1,speed)))+extra;G.score+=p;paintScore();floatAt(el,"+"+p,null,x,y);
@@ -4554,14 +4612,14 @@ $("inPin").oninput=e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,4
 $("loginBtn").onclick=async()=>{
  ac();const err=$("loginErr");err.textContent="";
  const nama=$("inName").value.replace(/\s+/g," ").trim(),kelas=role==="Murid"?$("inKelas").value.replace(/\s+/g," ").trim():role,pin=$("inPin").value;
- if(nama.length<2){err.textContent="Sila masukkan nama (sekurang-kurangnya 2 huruf).";return}
- if(!kelas){err.textContent="Sila masukkan kelas.";return}
- if(!/^\d{4}$/.test(pin)){err.textContent="PIN mesti 4 nombor.";return}
+ if(nama.length<2){err.textContent="Sila masukkan nama samaran (sekurang-kurangnya 2 huruf).";return}
+ if(!kelas){err.textContent="Masukkan kod kelas atau jana kod sendiri.";return}
+ if(!/^\d{4}$/.test(pin)){err.textContent="PIN mesti terdiri daripada 4 digit.";return}
  const b=$("loginBtn");b.disabled=true;b.textContent="⏳ Menyemak...";
  try{const r=await api("login",{nama,kelas,pin,peranan:role});
   if(!r.ok){err.textContent=r.error||"Gagal log masuk.";return}
   await session19(nama,kelas);G.player=r.player;G.pin=pin;G.role=role;
-  $("inPin").value="";sfx.good();flushPending();openMap(r.baru?"Selamat datang, ejen baharu! Mulakan Peringkat 1.":(G.player.open>5?"Selamat kembali! Semua peringkat selesai. Main semula untuk tambah skor.":"Selamat kembali! Sambung di peringkat "+G.player.open+"."));
+  $("inPin").value="";sfx.good();flushPending();openMap(r.baru?"Selamat datang, ejen baharu! Mulakan Peringkat 1.":(G.player.open>5?"Selamat kembali! Semua peringkat selesai. Main semula untuk tambah skor.":"Selamat kembali! Sambung pada peringkat "+G.player.open+"."));
  }catch(e){err.textContent="Tiada sambungan ke pangkalan data. Semak internet dan cuba lagi."}
  finally{b.disabled=false;b.textContent="▶ Masuk"}
 };
@@ -4588,11 +4646,11 @@ $("logout").onclick=()=>{G.pin="";owner19="";G.player=null;for(const id of ["inP
 function openIntro(i){
  G.lv=i;const L=LEVELS[i];$("inTag").textContent="Peringkat "+(i+1)+" / 5";$("inNum").textContent="0"+(i+1);$("inTitle").textContent=L.title.toUpperCase();
  $("inSp").textContent=L.nota+" · "+L.sp;const noteLinks=["1.1","1.2","1.3","1.4","1.5"];for(const code of noteLinks[i].split(" ")){const note=document.createElement("a");note.className="tndNote";note.href="../#nota-"+code;note.textContent="Buka nota "+code;$("inSp").append(note)}$("inBrief").innerHTML=L.brief;
- $("inCtrl").innerHTML='<span>🕹 Kawalan pergerakan / W A S D: berjalan</span><span>👆 Ketik objek: pergi ke situ</span><span>🟠 Butang tindakan</span>';
+ $("inCtrl").innerHTML='<span>🕹 Bergerak dengan kayu ria maya atau kekunci W, A, S dan D</span><span>👆 Pilih objek untuk bergerak dan bertindak secara automatik</span><span>🟠 Jika bergerak sendiri, dekati objek dan tekan butang tindakan.</span>';
  show("intro");
 }
 $("inBack").onclick=()=>{sfx.tap();openMap()};
-$("inGo").onclick=()=>{sfx.tap();startLevel()};
+$("inGo").onclick=()=>{sfx.tap();open37(()=>startLevel())};
 function startLevel(){G.step=0;G.score=0;G.combo=0;G.right=0;G.total=0;G.t0=Date.now();G.records=[];paintScore();next()}
 function next(){
  const L=LEVELS[G.lv];if(G.step>=L.steps.length)return finishLevel();
@@ -4601,7 +4659,7 @@ function next(){
 
 /* ======================= SOALAN 2D ======================= */
 let tRAF=null;
-function startTimer(bar,secs,onEnd){stopTimer();let el=0,prev=performance.now(),last=-1;const loop=now=>{el+=Math.min(100,now-prev);prev=now;const f=1-el/(secs*1000);bar.style.transform="scaleX("+Math.max(0,f)+")";const left=Math.ceil(f*secs);if(left<=5&&left>0&&left!==last){last=left;sfx.tick()}if(f<=0){tRAF=null;onEnd();return}tRAF=requestAnimationFrame(loop)};tRAF=requestAnimationFrame(loop);return()=>Math.max(0,1-el/(secs*1000))}
+function startTimer(bar,secs,onEnd){stopTimer();let el=0,prev=performance.now(),last=-1;const loop=now=>{if(!wait37&&!document.hidden)el+=Math.min(100,now-prev);prev=now;const f=1-el/(secs*1000);bar.style.transform="scaleX("+Math.max(0,f)+")";const left=Math.ceil(f*secs);if(left<=5&&left>0&&left!==last){last=left;sfx.tick()}if(f<=0){tRAF=null;onEnd();return}tRAF=requestAnimationFrame(loop)};tRAF=requestAnimationFrame(loop);return()=>Math.max(0,1-el/(secs*1000))}
 function stopTimer(){if(tRAF)cancelAnimationFrame(tRAF);tRAF=null}
 let qDone=next,oDone=next;
 function runQ(st,cb){qDone=cb||next;
@@ -4611,7 +4669,7 @@ function runQ(st,cb){qDone=cb||next;
  const frac=startTimer($("qTimer"),50,()=>pick(-1,null));
  function pick(oi,b){if(done)return;done=true;const sp=frac();stopTimer();btns.forEach(x=>{x.b.classList.add("done");if(x.oi===st.a)x.b.classList.add("good")});
   if(oi===st.a){correct(b,sp,st.integrity?50:0);if(st.integrity)setTimeout(()=>banner("INTEGRITI +50","JUJUR ITU HEBAT",true),COMBO[G.combo]?1300:250);ex.className="explain on"}
-  else{if(b)b.classList.add("bad");wrong(b||$("qText"));ex.className="explain on badx";if(oi===-1)ex.textContent="⏱ Masa tamat! "}
+  else{if(b)b.classList.add("bad");wrong(b||$("qText"));ex.className="explain on badx";ex.textContent=oi===-1?"⏱ Masa tamat! ":"Belum tepat. "}
   ex.textContent+=st.ex;$("qNext").hidden=false;setTimeout(()=>$("qNext").scrollIntoView({block:"nearest",behavior:"smooth"}),50)}
 }
 $("qNext").onclick=()=>{sfx.tap();qDone()};
@@ -4799,7 +4857,7 @@ stick.addEventListener("pointermove",e=>{if(e.pointerId===sid)moveStick(e)});
 const endStick=e=>{if(e.pointerId!==sid)return;sid=null;input.x=input.z=0;knob.style.transform=""};
 stick.addEventListener("pointerup",endStick);stick.addEventListener("pointercancel",endStick);
 function moveStick(e){let dx=e.clientX-sc.x,dy=e.clientY-sc.y;const m=Math.hypot(dx,dy),max=48;if(m>max){dx*=max/m;dy*=max/m}knob.style.transform=`translate(${dx}px,${dy}px)`;input.x=dx/max;input.z=dy/max;if(m>6){player.target=null;player.targetItem=null}}
-addEventListener("keydown",e=>{input.keys[e.key.toLowerCase()]=true;if((e.key===" "||e.key==="Enter"||e.key.toLowerCase()==="e")&&G.mode==="3d"&&!busy3){e.preventDefault();act()}});
+addEventListener("keydown",e=>{if(guide37.open||e.target.closest?.(".guideKey37"))return;input.keys[e.key.toLowerCase()]=true;if((e.key===" "||e.key==="Enter"||e.key.toLowerCase()==="e")&&G.mode==="3d"&&!busy3){e.preventDefault();act()}});
 addEventListener("keyup",e=>{input.keys[e.key.toLowerCase()]=false});
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let downAt=null;
 canvas.addEventListener("pointerdown",e=>{downAt={x:e.clientX,y:e.clientY}});
@@ -4818,7 +4876,7 @@ function collide(p){const r=.28,w=W.w,d=W.d;p.x=Math.max(-w/2+r+.1,Math.min(w/2-
 const camOff=new THREE.Vector3(0,8.4,6.4),camPos=new THREE.Vector3(),look=new THREE.Vector3();
 let frames=0,fpsT=0,fpsChecked=false,stepT=0,radarBeat=0;
 function tick(){
- if(!running)return;requestAnimationFrame(tick);
+ if(!running)return;requestAnimationFrame(tick);if(wait37){clock.getDelta();return}
  const dt=Math.min(.05,clock.getDelta()),t=clock.elapsedTime;
  W.anims.forEach(f=>f(t,dt));
  if(G.mode==="3d"&&!busy3){
@@ -4874,7 +4932,7 @@ $("pauseBtn").onclick=()=>{if(G.mode!=="3d"||busy3)return;sfx.tap();
  sheet("Permainan dihentikan sementara","Henti seketika","Pemasa berhenti buat sementara. Keluar ke peta tidak menyimpan skor peringkat ini.",[["▶","Sambung"],["⏏","Keluar ke peta"]],k=>{
   if(k===0){resume3();return}
   $("inspect").classList.remove("on");busy3=false;clearInterval(M3.iv);M3.ended=true;G.mode="ui";$("hud3").classList.remove("on");document.body.classList.remove("playing");$("label3").style.display="none";openMap("Peringkat dihentikan. Anda boleh cuba semula bila-bila masa.")})};
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&G.mode==="3d"&&!busy3)$("pauseBtn").click()});
+document.addEventListener("visibilitychange",()=>{if(!guide37.open&&document.hidden&&G.mode==="3d"&&!busy3)$("pauseBtn").click()});
 
 /* ---------- Pengurus misi 3D ---------- */
 function runW3d(st){
@@ -4890,7 +4948,7 @@ function runW3d(st){
   $("tVal").textContent=def.time;$("tChip").classList.remove("low");$("goal3").innerHTML=def.goal;
   G.mode="3d";show("none");$("hud3").classList.add("on");document.body.classList.add("playing");start3d();
   banner(def.banner||"MISI BERMULA",def.bannerSub||"",true);
-  M3.iv=setInterval(()=>{if(busy3||M3.ended||document.hidden)return;M3.left--;$("tVal").textContent=M3.left;$("tChip").classList.toggle("low",M3.left<=10);if(M3.left<=10&&M3.left>0)sfx.tick();if(M3.left<=0)endW3d()},1000);
+  M3.iv=setInterval(()=>{if(wait37||busy3||M3.ended||document.hidden)return;M3.left--;$("tVal").textContent=M3.left;$("tChip").classList.toggle("low",M3.left<=10);if(M3.left<=10&&M3.left>0)sfx.tick();if(M3.left<=0)endW3d()},1000);
  },60);
 }
 function taskDone(it){W.doneN++;const dots=$("fDots").children;if(dots[W.doneN-1])dots[W.doneN-1].className="y";$("fVal").textContent=W.doneN+"/"+W.tasks;if(W.onProgress)W.onProgress();if(W.doneN>=W.tasks)setTimeout(endW3d,600)}
@@ -4985,7 +5043,7 @@ WORLDS.kelas=()=>{
  // Meja & kerusi
  const desks=[[-3,-.9],[0,-.9],[3,-.9],[-3,2.3],[0,2.3],[3,2.3]],cd=[["k1","Kerusi A","wobble"],["k2","Kerusi B","ok"],["k3","Kerusi C","leg"],["k4","Kerusi D","back"],["k5","Kerusi E","ok"],["k6","Kerusi F","wobble"]];
  desks.forEach(([x,z],i)=>{desk(x,z);const [id,name,kind]=cd[i];const c=chair(kind,x,z+.75);addItem({kind:"inspect",id,name,bad:kind!=="ok",cat:"Perabot",obj:c.root,ground:c.root.position.clone(),clue:c.clue,range:1.3})});
- return{start:[5.2,3.6],dir:Math.PI*.75,time:90,tasks:7,counter:"DIJUMPAI",goal:'Cari 7 kerosakan · cincin <b style="color:#ff8a1f">jingga</b> = kerosakan dekat!',bannerSub:"CARI 7 KEROSAKAN"};
+ return{start:[5.2,3.6],dir:Math.PI*.75,time:90,tasks:7,counter:"DIJUMPAI",goal:'Cari 7 kerosakan · cincin <b style="color:#ff8a1f">jingga</b> menandakan kerosakan berhampiran.',bannerSub:"CARI 7 KEROSAKAN"};
 };
 function flickerAt(t){const s=Math.sin(t*23)*Math.sin(t*7.3+1)+Math.sin(t*2.1);return s>.35||(t%2.2<1.1&&Math.sin(t*40)>.6)}
 function makeSparks(g,lx){const n=14,geo=new THREE.BufferGeometry(),pos=new Float32Array(n*3),vel=[];geo.setAttribute("position",new THREE.BufferAttribute(pos,3));
@@ -5059,7 +5117,7 @@ WORLDS.bengkel=()=>{
  const bd=grp(4.9,0,-.3);bd.rotation.y=-Math.PI/2;box(1.6,1.2,.06,M(0x1e3a5f),0,1.3,0,bd);[0,1,2,3].forEach(i=>box(1.3,.18,.02,M(0x334155),0,1.75-i*.28,.04,bd));box(.06,.75,.06,M(0x475569),-.6,.37,0,bd);box(.06,.75,.06,M(0x475569),.6,.37,0,bd);solid(4.9,-.3,.4,1.7);
  const sg_6962=signAt("PAPAN URUTAN KERJA",4.9,2.25,-.3,{h:.4,border:"#c58bff",bob:true});
  const st2=addItem({kind:"station",name:"Papan Urutan Kerja",sign:sg_6962,obj:bd,ground:new THREE.Vector3(4.1,0,-.3),range:1.2,verb:"SUSUN",icon:"🔢",use:it=>ask3(Q.urutan,it)});
- return{start:[0,3.4],time:120,tasks:8,goal:"Ambil barang → masukkan ke kotak betul · Kaunter Kos · Papan Urutan",bannerSub:"ISIH 6 BARANG + 2 STESEN"};
+ return{start:[0,3.4],time:120,tasks:8,goal:"Asingkan barang mengikut bekas → Kaunter Kos → Papan Urutan Kerja",bannerSub:"ISIH 6 BARANG + 2 STESEN"};
 };
 
 /* ---------- PERINGKAT 3: Makmal Ujian ---------- */
@@ -5251,7 +5309,7 @@ const k=document.getElementById('inKelas'),btn=document.getElementById('loginBtn
 k.insertAdjacentHTML('afterend','<button class="solo22" type="button">Belajar sendiri? Jana kod</button><div role="status" style="font-size:14px"></div>');
 const solo=k.nextElementSibling,info=solo.nextElementSibling;
 solo.onclick=()=>{
-if(k.value.trim()){info.textContent='Gunakan kod lama untuk sambung. Kosongkan ruangan hanya jika mahu kod baharu.';return}
+if(k.value.trim()){info.textContent='Gunakan kod asal untuk menyambung permainan. Kosongkan ruangan hanya jika mahu kod baharu.';return}
 k.value=jana22('DIRI');info.textContent='Simpan kod ini dan gunakan bersama nama samaran serta PIN yang sama untuk ketiga-tiga permainan.';k.select()
 };
 k.addEventListener('input',()=>info.textContent='');
