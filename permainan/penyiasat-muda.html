@@ -4307,7 +4307,7 @@ body.menu .screen .panel{background:linear-gradient(180deg,#14204ae6,#0d1533f0);
  <div class="num" id="inNum">01</div>
  <h2 id="inTitle"></h2>
  <div class="sp" id="inSp"></div>
- <div class="panel brief" id="inBrief"></div>
+ <div class="panel brief" id="inBrief"></div><button type="button" id="words38">📖 Kamus permainan</button>
  <div class="ctrl" id="inCtrl"></div>
  <button class="btn" id="inGo">Mula ▶</button>
  <button class="btn ghost" id="inBack">← Peta misi</button>
@@ -4405,7 +4405,26 @@ setTimeout(()=>{if(!window.__ready){const m=document.getElementById('ldMsg');if(
 @media(max-width:540px){#hud3 .top3{gap:4px;padding-inline:5px;flex-wrap:wrap}#hud3 .top3 .chip{font-size:9px;padding:6px 4px;letter-spacing:0}#hud3 .top3 .chip b{font-size:16px}#hud3 .top3 .chip i{width:5px;height:5px}#hud3 .top3 .pausebtn,#hud3 .top3 .guideKey37{width:36px;min-width:36px;flex:0 0 36px;min-height:39px}#sbar{gap:5px;padding-inline:5px}#sbar .st b{font-size:13px}#sbar .st small{font-size:10px}}
 @media(max-height:480px){#guide37 .head37{padding:9px 15px}#guide37 .demo37{padding:6px}#guide37 li{margin:5px 0}#guide37 .actions37{padding:5px 12px}}
 </style>
-<dialog id="guide37" aria-labelledby="heading37"><div class="head37"><small id="sub37"></small><h2 id="heading37"></h2></div><div class="demo37" aria-hidden="true"><b></b><span>➜</span><b></b><span>➜</span><b></b></div><ol></ol><p id="device37"></p><p id="status37"></p><div class="actions37"><button type="button" id="skip37">Langkau</button><button type="button" id="ok37">Faham, mula bermain!</button></div></dialog>
+<style>
+#term38{margin:auto;inset:0;position:fixed;width:min(92vw,465px);max-width:none;padding:0;border:0;border-radius:24px;box-shadow:0 16px 56px #00132266;color:#102948;background:#f4fbff;font:500 16px/1.46 system-ui;text-align:left;max-height:90vh;max-height:90dvh;overscroll-behavior:contain;overflow:auto}
+#term38 *{letter-spacing:normal;text-transform:none;touch-action:pan-y}
+#term38::backdrop{background:#03132dcc}
+#term38 header{display:block;background:linear-gradient(115deg,#10284f,#006968);color:white;padding:17px 20px}
+#term38 small{color:#a7fff0;font:700 13px system-ui}
+#term38 h2{color:white;text-align:left;font:800 23px/1.18 system-ui;margin:6px 0 0}
+#term38 section{display:block;padding:15px 20px}
+#term38 p{margin:0 0 14px;color:#132d48;font:500 16px/1.48 system-ui}
+#term38 button,#words38,#guide37 #again38{cursor:pointer;padding:11px 14px;font:700 15px system-ui;border:0;border-radius:13px;color:#005453;background:#d9f5f1;min-height:43px}
+#term38 footer{display:flex;align-items:center;gap:7px;background:#f4fbff;padding:10px 16px 15px;position:sticky;bottom:0}
+#term38 #done38{background:#00716d;color:white;flex:1}
+#term38 #sample38{white-space:pre-line;background:#e1f7f4;border-left:4px solid #03978b;border-radius:12px;padding:14px;margin:10px 0 0;overflow-wrap:anywhere;font:500 15px/1.46 system-ui}
+#term38 #reveal38{border:1px solid #71c9c1;background:white}
+#term38 select{color:#0b4050;border:1px solid #99caba;background:white;font:600 16px system-ui;border-radius:12px;padding:9px;width:100%;margin-bottom:12px}
+#term38 [hidden]{display:none!important}
+#words38{margin:10px 0}#guide37 #again38{margin:0 18px}
+@media(prefers-reduced-motion:no-preference){#term38[open] section{animation:appear38 .24s ease-out}@keyframes appear38{from{opacity:.1;transform:translateY(6px)}}}
+#term38 #skip38{font-size:13px;padding:7px;background:transparent;color:#145b62}#term38 footer{flex-wrap:wrap;gap:4px;padding:8px 12px 12px}#term38 footer button{padding:9px}#words38{align-self:center}#guide37 #again38{margin:0 18px 4px}#term38 #done38{min-width:132px}#term38 select{min-width:0;max-width:100%}</style>
+<dialog id="term38" aria-labelledby="name38"><header><small id="theme38"></small><h2 id="name38"></h2></header><section><select id="list38" aria-label="Pilih istilah"></select><p id="def38"></p><button type="button" id="reveal38" aria-controls="sample38">Lihat contoh</button><div id="sample38" hidden></div></section><footer><button id="skip38" type="button">Langkau</button><button id="back38" type="button">Kembali</button><button id="done38" type="button"></button></footer></dialog><dialog id="guide37" aria-labelledby="heading37"><div class="head37"><small id="sub37"></small><h2 id="heading37"></h2></div><div class="demo37" aria-hidden="true"><b></b><span>➜</span><b></b><span>➜</span><b></b></div><ol></ol><p id="device37"></p><p id="status37"></p><button type="button" id="again38">Buka kamus permainan</button><div class="actions37"><button type="button" id="skip37">Langkau</button><button type="button" id="ok37">Faham, mula bermain!</button></div></dialog>
 <script>
 {
 const {THREE,EffectComposer,RenderPass,UnrealBloomPass,OutputPass}=window.V3||{};
@@ -4652,8 +4671,49 @@ function openIntro(i){
 $("inBack").onclick=()=>{sfx.tap();openMap()};
 $("inGo").onclick=()=>{sfx.tap();open37(()=>startLevel())};
 function startLevel(){G.step=0;G.score=0;G.combo=0;G.right=0;G.total=0;G.t0=Date.now();G.records=[];paintScore();next()}
+const terms39=[[[0,"Pemerhatian","Perhatikan tanda yang boleh dilihat atau didengar sebelum membuat kesimpulan.","Lampu berkelip. Catat “lampu berkelip”, bukan “wayar putus” kerana puncanya belum diketahui."],[0,"Kategori kerosakan","Kategori ialah kumpulan benda yang mempunyai ciri yang sama. Dalam kelas ini, kumpulkan kerosakan mengikut jenis peralatan.","Kaki kerusi longgar → Perabot\nPili menitis → Perpaipan\nLampu tidak menyala → Elektrik"],[1,"Borang digital","Borang pada skrin yang menyimpan maklumat dalam ruangan tertentu.","Lokasi → Kelas 1 Bestari\nPeralatan → Pili sinki\nKategori → Perpaipan\nSemak satu rekod pada satu masa."],[1,"Kekerapan","Bilangan sesuatu perkara berlaku. Bar yang lebih panjang pada carta ini menunjukkan bilangan rekod yang lebih banyak.","Jika dua kerusi dan satu meja rosak, kekerapan kerosakan perabot ialah tiga."],[2,"Risiko dan keutamaan","Risiko berkaitan dengan kemungkinan berlaku bahaya dan kesannya. Keutamaan menentukan perkara yang perlu diurus dahulu.","Jika ada wayar terdedah, jauhi kawasan itu dan maklumkan kepada guru. Bahaya ini perlu diberi perhatian walaupun hanya satu kes."]],[[0,"Alat dan bahan","Alat membantu kamu melakukan kerja. Bahan pula digunakan untuk membina atau membaiki sesuatu.","Pemutar skru digunakan untuk mengetatkan skru. Selepas kerja siap, skru kekal pada kerusi dan pemutar skru disimpan."],[0,"Fungsi","Fungsi ialah tugas sesuatu benda. Kenal pasti tugasnya sebelum memilih bekas.","Pelapik kaki kerusi dipasang pada kerusi untuk melindungi lantai. Adakah pelapik itu alat atau bahan?"],[0,"Kuantiti dan harga seunit","Kuantiti ialah bilangan barang. Harga seunit ialah harga bagi satu barang.","Di Kaunter Kos, tiga skru bermaksud kuantiti tiga. Jika satu skru berharga 50 sen, harga seunit ialah RM0.50."],[0,"Jumlah kos bahan","Darab bilangan setiap bahan dengan harga seunit. Kemudian tambah kos semua bahan.","Contoh latihan\n2 skru × RM0.50 = RM1.00\n1 pelapik × RM0.40 = RM0.40\nJumlah = RM1.40"],[0,"Urutan kerja","Susunan langkah daripada mula hingga selesai. Fikirkan langkah yang perlu dibuat sebelum langkah lain.","Sebelum menggunakan alat, semak keselamatan. Selepas kerja baik pulih pada model selesai, uji sama ada model berfungsi."]],[[0,"Baik pulih","Kerja untuk mengembalikan fungsi asal barang yang rosak.","Pili sepatutnya menghentikan aliran air apabila ditutup. Jika air masih menitis, fungsi itu belum pulih sepenuhnya."],[0,"Simulasi","Latihan yang meniru keadaan sebenar supaya kamu boleh menguji idea dengan terkawal.","Di Makmal Ujian, kamu memerhatikan model pili pada skrin. Kamu tidak perlu membuka pili sebenar di sekolah."],[0,"Kriteria kejayaan","Syarat yang ditetapkan untuk menentukan sama ada sesuatu ujian berjaya.","Jika syaratnya “tiada titisan”, satu titisan pun bermaksud syarat itu belum dipenuhi."],[0,"Perbandingan yang adil","Gunakan cara dan tempoh ujian yang sama supaya hasil sebelum dan selepas boleh dibandingkan.","Kira titisan selama satu minit sebelum dan satu minit selepas baik pulih. Jangan tukar tempoh ujian kedua kepada sepuluh saat."],[0,"Kestabilan","Keupayaan benda untuk kekal seimbang tanpa mudah bergoyang atau tumbang.","Dalam simulasi, perhatikan sama ada kaki model kerusi menyentuh permukaan rata dengan sekata. Jangan berdiri di atas kerusi untuk mengujinya."]],[[0,"Inovasi","Perubahan yang menambah fungsi atau menjadikan sesuatu lebih berguna.","Mengganti skru yang hilang memulihkan fungsi asal. Menambah pelapik untuk mengurangkan bunyi memberi manfaat tambahan."],[0,"Hologram idea","Dalam permainan ini, hologram ialah gambaran tiga dimensi yang menunjukkan cadangan perubahan.","Pilih paparan kerusi di Bilik Inovasi. Bandingkan dengan kerusi asal. Apakah ciri yang berubah?"],[0,"Kecerdasan buatan (AI)","Teknologi yang boleh membantu menghasilkan cadangan berdasarkan arahan. Cadangan itu masih perlu disemak.","AI mencadangkan pelapik untuk kaki kerusi. Kamu perlu menguji pelapik itu sebelum mengatakan bunyinya berkurang."],[0,"Arahan kepada AI","Beritahu AI masalah, hasil yang kamu mahu dan syarat yang perlu dipatuhi.","“Cadangkan dua cara mengurangkan bunyi kerusi dengan bahan yang murah. Terangkan cara menguji setiap idea.” Nama murid tidak diperlukan."],[0,"Dakwaan dan bukti","Dakwaan ialah perkara yang dikatakan benar. Bukti ialah maklumat yang boleh menyokong atau menolak dakwaan itu.","Di Stesen Ujian Bunyi, bandingkan kerusi yang sama dengan dan tanpa pelapik pada lantai yang sama."]],[[0,"Dapatan","Perkara yang kamu lihat, ukur atau rekod semasa ujian.","“Model pili masih menitis selepas ujian pertama.” Ayat ini melaporkan sesuatu yang sudah berlaku."],[0,"Cadangan","Idea tentang tindakan yang boleh dilakukan selepas ini.","“Kami akan mencuba pelapik baharu.” Perkataan “akan” memberi petunjuk bahawa tindakan itu belum dilakukan."],[0,"Jadual kos","Susunan maklumat tentang bahan, kuantiti, harga seunit dan kos supaya pengiraan mudah disemak.","Jika dua pelapik berharga RM0.40 setiap satu, ruangan kos bagi pelapik ialah RM0.80."],[0,"Kesimpulan","Rumusan yang menjawab persoalan berdasarkan dapatan ujian.","Jika pili kurang menitis tetapi masih bocor, simpulkan bahawa kebocoran berkurang dan kerja baik pulih belum selesai."],[0,"Integriti laporan","Melaporkan perkara yang benar walaupun keputusan tidak seperti yang diharapkan.","Di Meja Laporan, nyatakan bahawa ujian kedua belum dibuat jika kamu baru merancangnya. Jangan tulis bahawa ujian itu sudah lulus."]]];
+function explain38(auto=false,proceed){
+ const dialog=$('term38'),list=$('list38'),sample=$('sample38'),reveal=$('reveal38'),done=$('done38'),back=$('back38');
+ if(dialog.open)return;
+ const groups=terms39,cards=auto?groups[G.lv].filter(c=>c[0]===G.step):groups.flat();
+ if(!cards.length)return proceed();
+ const began=Date.now();
+ list.hidden=auto;
+ list.replaceChildren();
+ let idx=0;
+ if(!auto){
+  const group=groups[G.lv],selected=guide37.open&&!begin37?group.filter(c=>c[0]<G.step).at(-1):group[0];
+  idx=cards.indexOf(selected||group[0]);
+  groups.forEach((items,i)=>{const section=document.createElement('optgroup');section.label='Peringkat '+(i+1);items.forEach(c=>section.append(new Option(c[1],cards.indexOf(c))));list.append(section)});
+ }
+ function paint(){
+  const [,title,def,ex]=cards[idx];
+  $('theme38').textContent=LEVELS[G.lv].title+'  ·  Kad '+(idx+1)+' / '+cards.length;
+  $('name38').textContent=title;$('def38').textContent=def;
+  sample.textContent=ex;sample.hidden=true;reveal.textContent='Lihat contoh';reveal.setAttribute('aria-expanded','false');
+  list.value=String(idx);back.hidden=!auto||idx===0;$('skip38').hidden=!auto||idx===cards.length-1;
+  done.textContent=!auto?'Tutup kad':idx<cards.length-1?'Kad seterusnya →':'Faham, teruskan';
+  dialog.scrollTop=0;
+ }
+ function finish(){
+  if(!dialog.open)return;
+  if(auto)G.t0+=Date.now()-began;
+  dialog.close();if(auto)proceed();
+ }
+ reveal.onclick=()=>{sample.hidden=!sample.hidden;reveal.textContent=sample.hidden?'Lihat contoh':'Tutup contoh';reveal.setAttribute('aria-expanded',String(!sample.hidden));if(!sample.hidden)dialog.scrollTop=Math.max(0,sample.offsetTop+sample.offsetHeight+85-dialog.clientHeight)};
+ list.onchange=()=>{idx=Number(list.value);paint()};
+ back.onclick=()=>{if(idx>0){idx--;paint();reveal.focus({preventScroll:true})}};
+ done.onclick=()=>{if(auto&&idx+1<cards.length){idx++;paint();reveal.focus({preventScroll:true})}else finish()};
+ $('skip38').onclick=finish;dialog.oncancel=e=>{e.preventDefault();finish()};
+ paint();dialog.showModal();reveal.focus({preventScroll:true});dialog.scrollTop=0;
+}
+$('words38').onclick=$('again38').onclick=()=>explain38(false);
+
 function next(){
  const L=LEVELS[G.lv];if(G.step>=L.steps.length)return finishLevel();
+ explain38(true,()=>beginStep39(L));
+}
+function beginStep39(L){
  const st=L.steps[G.step++];({w3d:runW3d,form:runForm,q:runQ,sort:runSort,order:runOrder})[st.type](st);
 }
 
@@ -4857,7 +4917,7 @@ stick.addEventListener("pointermove",e=>{if(e.pointerId===sid)moveStick(e)});
 const endStick=e=>{if(e.pointerId!==sid)return;sid=null;input.x=input.z=0;knob.style.transform=""};
 stick.addEventListener("pointerup",endStick);stick.addEventListener("pointercancel",endStick);
 function moveStick(e){let dx=e.clientX-sc.x,dy=e.clientY-sc.y;const m=Math.hypot(dx,dy),max=48;if(m>max){dx*=max/m;dy*=max/m}knob.style.transform=`translate(${dx}px,${dy}px)`;input.x=dx/max;input.z=dy/max;if(m>6){player.target=null;player.targetItem=null}}
-addEventListener("keydown",e=>{if(guide37.open||e.target.closest?.(".guideKey37"))return;input.keys[e.key.toLowerCase()]=true;if((e.key===" "||e.key==="Enter"||e.key.toLowerCase()==="e")&&G.mode==="3d"&&!busy3){e.preventDefault();act()}});
+addEventListener("keydown",e=>{if(guide37.open||$("term38").open||e.target.closest?.(".guideKey37"))return;input.keys[e.key.toLowerCase()]=true;if((e.key===" "||e.key==="Enter"||e.key.toLowerCase()==="e")&&G.mode==="3d"&&!busy3){e.preventDefault();act()}});
 addEventListener("keyup",e=>{input.keys[e.key.toLowerCase()]=false});
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let downAt=null;
 canvas.addEventListener("pointerdown",e=>{downAt={x:e.clientX,y:e.clientY}});
