@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#091c37">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TnD Admin">
+<title>Ruang TnD Admin</title><link rel="manifest" href="./app.webmanifest"><link rel="apple-touch-icon" href="./180.png"><link rel="icon" href="./192.png">
+<style>
+*{box-sizing:border-box}body{font:16px/1.55 system-ui,sans-serif;background:radial-gradient(ellipse at top,#104561,#091c37 65%);color:#f2fbff;min-height:100svh;margin:0;display:grid;place-items:center;padding:32px 18px}main{max-width:430px;width:100%;text-align:center}img{border-radius:26%;box-shadow:0 12px 40px #00102e66}h1{font-size:clamp(26px,7vw,36px);letter-spacing:-1.3px;margin:12px 0 0}span{color:#44e4c9}p{color:#c3d7e7;margin:5px 0 22px}section{background:#fff;color:#102943;border-radius:24px;padding:22px;text-align:left}h2{font-size:18px;margin:0 0 10px}button,a{font:inherit;font-weight:700;text-decoration:none;text-align:center;border-radius:14px;width:100%;padding:14px;cursor:pointer;display:block;background:#24dfbf;color:#062a39;border:0;margin:12px 0}button{background:#006f70;color:white}summary{cursor:pointer;font-weight:650;padding:10px 0}details{border-top:1px solid #dce6ed}ol{padding-left:23px;margin:0 0 14px;color:#39556b}li{margin:6px 0}small{display:block;color:#b2cfdf;margin-top:18px}[hidden]{display:none!important}
+</style></head><body><main><img src="./192.png" width="100" height="100" alt=""><h1>Ruang TnD <span>Admin</span></h1>
+<p>Pantau lawatan, markah dan maklum balas.</p>
+<a href="https://script.google.com/macros/s/AKfycbzlA3yRplON1c-aNejGzpBaQUDTB9vSHACIoqDcxSA-2XAz7TBdLEv6WNv8wSGzbrwKVg/exec" id="open" rel="noreferrer">Buka papan pemuka →</a>
+<section id="setup"><h2>Pasang ikon pada telefon</h2><button id="install" hidden>Pasang TnD Admin</button>
+<details id="ios"><summary>iPhone · Safari</summary><ol><li>Buka halaman ini dalam Safari.</li><li>Tekan <b>Kongsi</b> dan pilih <b>Tambah ke Skrin Utama</b>.</li><li>Aktifkan <b>Buka sebagai Aplikasi Web</b> jika tersedia, kemudian tekan <b>Tambah</b>.</li></ol></details>
+<details id="android"><summary>Android · Chrome</summary><ol><li>Buka halaman ini dalam Chrome.</li><li>Tekan <b>⋮</b> dan pilih <b>Tambah pada skrin utama</b>.</li><li>Pilih <b>Pasang</b> atau <b>Cipta pintasan</b> dan sahkan.</li></ol></details></section>
+<small id="note">Akses pemilik sahaja · Log masuk Google diperlukan.<br>Gunakan telefon peribadi yang berkunci.</small></main>
+<script>
+const byId=id=>document.getElementById(id);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(standalone){
+ byId('setup').hidden=true;
+ if(navigator.onLine)location.replace(byId('open').href);
+}else{
+ byId(/android/i.test(navigator.userAgent)?'android':'ios').open=true;
+ let promptEvent;
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;byId('install').hidden=false});
+ byId('install').onclick=async()=>{if(!promptEvent)return;byId('install').hidden=true;await promptEvent.prompt();promptEvent=null};
+ window.addEventListener('appinstalled',()=>{byId('setup').hidden=true});
+}
+if(!navigator.onLine)byId('note').textContent='Sambungkan telefon ke Internet untuk melihat papan pemuka.';
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js');
+</script></body></html>
