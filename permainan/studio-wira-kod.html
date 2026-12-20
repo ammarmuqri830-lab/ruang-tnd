@@ -4532,7 +4532,7 @@ b,strong{font-weight:800}
   <div class="bigN" id="inNum">01</div>
   <h2 class="lvTitle" id="inTitle">-</h2>
   <p class="lvSp" id="inSp">-</p>
-  <div class="glass brief"><p id="inBrief"></p><ul id="inList"></ul><div class="why" id="inWhy"></div></div>
+  <div class="glass brief"><p id="inBrief"></p><button type="button" id="words38">📖 Kamus permainan</button><ul id="inList"></ul><div class="why" id="inWhy"></div></div>
   <button class="btn" id="inGo">MULA ▶</button>
   <button class="btn ghost" id="inBack">← Peta Misi</button>
  </div>
@@ -4626,7 +4626,26 @@ b,strong{font-weight:800}
 @media(max-width:540px){#hud3 .top3{gap:4px;padding-inline:5px;flex-wrap:wrap}#hud3 .top3 .chip{font-size:9px;padding:6px 4px;letter-spacing:0}#hud3 .top3 .chip b{font-size:16px}#hud3 .top3 .chip i{width:5px;height:5px}#hud3 .top3 .pausebtn,#hud3 .top3 .guideKey37{width:36px;min-width:36px;flex:0 0 36px;min-height:39px}#sbar{gap:5px;padding-inline:5px}#sbar .st b{font-size:13px}#sbar .st small{font-size:10px}}
 @media(max-height:480px){#guide37 .head37{padding:9px 15px}#guide37 .demo37{padding:6px}#guide37 li{margin:5px 0}#guide37 .actions37{padding:5px 12px}}
 </style>
-<dialog id="guide37" aria-labelledby="heading37"><div class="head37"><small id="sub37"></small><h2 id="heading37"></h2></div><div class="demo37" aria-hidden="true"><b></b><span>➜</span><b></b><span>➜</span><b></b></div><ol></ol><p id="device37"></p><p id="status37"></p><div class="actions37"><button type="button" id="skip37">Langkau</button><button type="button" id="ok37">Faham, mula bermain!</button></div></dialog>
+<style>
+#term38{margin:auto;inset:0;position:fixed;width:min(92vw,465px);max-width:none;padding:0;border:0;border-radius:24px;box-shadow:0 16px 56px #00132266;color:#102948;background:#f4fbff;font:500 16px/1.46 system-ui;text-align:left;max-height:90vh;max-height:90dvh;overscroll-behavior:contain;overflow:auto}
+#term38 *{letter-spacing:normal;text-transform:none;touch-action:pan-y}
+#term38::backdrop{background:#03132dcc}
+#term38 header{display:block;background:linear-gradient(115deg,#10284f,#006968);color:white;padding:17px 20px}
+#term38 small{color:#a7fff0;font:700 13px system-ui}
+#term38 h2{color:white;text-align:left;font:800 23px/1.18 system-ui;margin:6px 0 0}
+#term38 section{display:block;padding:15px 20px}
+#term38 p{margin:0 0 14px;color:#132d48;font:500 16px/1.48 system-ui}
+#term38 button,#words38,#guide37 #again38{cursor:pointer;padding:11px 14px;font:700 15px system-ui;border:0;border-radius:13px;color:#005453;background:#d9f5f1;min-height:43px}
+#term38 footer{display:flex;align-items:center;gap:7px;background:#f4fbff;padding:10px 16px 15px;position:sticky;bottom:0}
+#term38 #done38{background:#00716d;color:white;flex:1}
+#term38 #sample38{white-space:pre-line;background:#e1f7f4;border-left:4px solid #03978b;border-radius:12px;padding:14px;margin:10px 0 0;overflow-wrap:anywhere;font:500 15px/1.46 system-ui}
+#term38 #reveal38{border:1px solid #71c9c1;background:white}
+#term38 select{color:#0b4050;border:1px solid #99caba;background:white;font:600 16px system-ui;border-radius:12px;padding:9px;width:100%;margin-bottom:12px}
+#term38 [hidden]{display:none!important}
+#words38{margin:10px 0}#guide37 #again38{margin:0 18px}
+@media(prefers-reduced-motion:no-preference){#term38[open] section{animation:appear38 .24s ease-out}@keyframes appear38{from{opacity:.1;transform:translateY(6px)}}}
+</style>
+<dialog id="term38" aria-labelledby="name38"><header><small id="theme38"></small><h2 id="name38"></h2></header><section><select id="list38" aria-label="Pilih istilah"></select><p id="def38"></p><button type="button" id="reveal38" aria-controls="sample38">Lihat contoh</button><div id="sample38" hidden></div></section><footer><button id="back38" type="button">Kembali</button><button id="done38" type="button"></button></footer></dialog><dialog id="guide37" aria-labelledby="heading37"><div class="head37"><small id="sub37"></small><h2 id="heading37"></h2></div><div class="demo37" aria-hidden="true"><b></b><span>➜</span><b></b><span>➜</span><b></b></div><ol></ol><p id="device37"></p><p id="status37"></p><button type="button" id="again38">Buka kamus permainan</button><div class="actions37"><button type="button" id="skip37">Langkau</button><button type="button" id="ok37">Faham, mula bermain!</button></div></dialog>
 <script>
 "use strict";
 {
@@ -4948,7 +4967,7 @@ const THEMES={
   goal:"Masukkan 3 sisa ke tong yang betul",
   targets:[{n:"Tong Biru",s:"Kertas",c:"#2b7de9",e:"🟦"},{n:"Tong Oren",s:"Plastik & tin",c:"#f28a1f",e:"🟧"},{n:"Tong Coklat",s:"Kaca",c:"#8a5a33",e:"🟫"}],
   items:[{n:"Surat khabar lama",t:0,m:"paper",e:"📰"},{n:"Botol plastik",t:1,m:"pbottle",e:"🧴"},{n:"Balang kaca",t:2,m:"jar",e:"🫙"},{n:"Kotak kertas",t:0,m:"box",e:"📦"},{n:"Tin minuman",t:1,m:"can",e:"🥫"},{n:"Botol kicap kaca",t:2,m:"gbottle",e:"🍾"}]},
- bola:{name:"Hantaran Tepat",emoji:"⚽",desc:"Striker menghantar bola kepada rakan sepasukan yang sesuai.",hero:"Striker No. 11",ask:"Hantar kepada siapa?",tw:"rakan",iw:"bola",
+ bola:{name:"Hantaran Tepat",emoji:"⚽",desc:"Penyerang menghantar bola kepada rakan sepasukan yang sesuai.",hero:"Penyerang No. 11",ask:"Hantar kepada siapa?",tw:"rakan",iw:"bola",
   goal:"Hantar bola kepada rakan yang betul 3 kali",
   targets:[{n:"No. 7",s:"Sayap kiri",c:"#e8473b",e:"🔴"},{n:"No. 9",s:"Penyerang",c:"#1e9bd7",e:"🔵"},{n:"No. 10",s:"Pemain tengah",c:"#f2b51c",e:"🟡"}],
   items:[{n:"Jurulatih: Sayap kiri sedang bebas!",t:0,m:"ball",e:"⚽"},{n:"Jurulatih: Penyerang di depan gol!",t:1,m:"ball",e:"⚽"},{n:"Jurulatih: Pemain tengah minta bola!",t:2,m:"ball",e:"⚽"},{n:"Jurulatih: Hantar kepada No. 7!",t:0,m:"ball",e:"⚽"},{n:"Jurulatih: Hantar kepada No. 9!",t:1,m:"ball",e:"⚽"},{n:"Jurulatih: Hantar kepada No. 10!",t:2,m:"ball",e:"⚽"}]},
@@ -5160,11 +5179,88 @@ function stageStop(){ST.stop=true;if(ST.resolver){const r=ST.resolver;ST.resolve
 /* ======================= ENJIN PERINGKAT ======================= */
 function startLevel(i){G.level=i;G.step=0;G.score=0;G.ok=0;G.tot=0;G.t0=Date.now();G.steps=LEVELS[i].steps(TH());$("sVal").textContent="0";openStudio();runStep()}
 function dots(){const d=$("sDots");d.innerHTML=G.steps.map((_,k)=>'<i class="'+(k<G.step?"d":k===G.step?"c":"")+'"></i>').join("")+'<span class="dn">'+Math.min(G.step+1,G.steps.length)+'/'+G.steps.length+'</span>'}
+function cards38(){
+ const t=TH(),name=t.name,who=t.hero,thing=t.iw,answer=t.targets[0].n,other=t.targets[1].n;
+ const [cue,action,why,motion]={
+ sisa:['Surat khabar lama','asingkan sisa','surat khabar diperbuat daripada kertas','surat khabar bergerak ke tong'],
+ bola:['Sayap kiri sedang bebas!','hantar bola','pemain No. 7 berada di sayap kiri','bola bergerak ke arah rakan'],
+ angkasa:['Planet tempat kita tinggal','hantar kapsul','kita tinggal di Bumi','kapsul bergerak ke planet'],
+ ninja:['Warna api!','baling bintang ninja','dalam permainan ini, api diwakili warna merah','bintang ninja bergerak ke sasaran']
+ }[G.theme]||[];
+ const hit='Untuk petunjuk “'+cue+'”, pilih '+answer+' kerana '+why+'.';
+ return [
+ [
+ [0,'Permainan interaktif','Permainan yang bertindak balas apabila kamu membuat pilihan.','Apabila kamu pilih '+answer+', '+motion+'. Kamu menentukan apa yang berlaku dalam '+name+'.'],
+ [0,'Pentas dan watak','Pentas ialah ruang pada skrin tempat aksi berlaku. Watak ialah siapa yang kamu mainkan.','Kamu menjadi '+who+'. Lihat pentas untuk melihat bagaimana '+motion+'.'],
+ [1,'Input, proses dan output','Input ialah maklumat yang kamu beri. Proses ialah cara komputer mengolahnya. Output ialah hasil yang kamu lihat atau dengar.','Input → Pilih '+answer+'.\nProses → Semak pilihan dengan petunjuk “'+cue+'”.\nOutput → Skor baharu muncul pada skrin.'],
+ [2,'Perkakasan dan perisian','Perkakasan ialah alat yang boleh disentuh. Perisian ialah program yang berjalan pada alat itu.','Skrin telefon ialah perkakasan. Pelayar yang membuka '+name+' dan permainan itu sendiri ialah perisian.'],
+ [5,'Etika dan privasi','Etika ialah cara bertindak dengan baik dan adil. Privasi bermaksud menjaga maklumat peribadi.','Semasa bermain '+name+', gunakan nama samaran. Jika rakan tersalah pilih, beri petunjuk tanpa mengejek.']
+ ],[
+ [0,'Konsep dan mekanik','Konsep ialah idea utama permainan. Mekanik ialah cara kamu bermain, termasuk kawalan, peraturan dan ganjaran.','Idea → '+action+' mengikut petunjuk.\nCara bermain → Pilih antara tiga pilihan. Setiap pilihan yang betul memberi satu mata.'],
+ [1,'Lakaran dan antara muka (UI)','Lakaran ialah pelan kasar skrin. Antara muka ialah bahagian yang kamu lihat dan gunakan, seperti butang dan paparan skor.','Bayangkan skrin mula '+name+'. Letakkan tajuk di atas, matlamat di tengah dan butang Mula di bawah.'],
+ [2,'Carta alir dan cabang','Carta alir menunjukkan langkah dengan bentuk dan anak panah. Bentuk berlian menandakan soalan. Setiap jawapan menuju ke laluan yang dipanggil cabang.','Petunjuk “'+cue+'” → Pilihan betul?\nYa ('+answer+') → Tambah satu mata.\nTidak ('+other+') → Kekalkan skor.\nKedua-dua laluan kembali ke paparan skor.'],
+ [3,'Pseudokod dan algoritma','Algoritma ialah susunan langkah untuk menyelesaikan tugas. Pseudokod ialah cara menulis langkah itu dengan ayat mudah sebelum membina kod.','Contoh satu pusingan untuk tugas “'+action+'”\n\nBaca pilihan pemain.\nJika petunjuk ialah “'+cue+'” dan pilihan ialah '+answer+', tambah satu mata.\nPaparkan skor.\n\nDalam permainan penuh, ulang langkah ini untuk setiap petunjuk yang berbeza.'],
+ [4,'Pengalaman pengguna (UX)','UX ialah pengalaman kamu semasa menggunakan permainan. Adakah arahan mudah difahami dan butangnya mudah dicari?','Butang '+answer+' ialah sebahagian daripada UI. Jika kamu mudah mencari dan menekannya semasa bermain '+name+', itu membantu UX.']
+ ],[
+ [0,'Skor jangkaan dan skor sebenar','Skor jangkaan ialah ramalan sebelum ujian. Skor sebenar ialah bacaan selepas kod dijalankan.',hit+' Jika skor bermula pada 0, kamu menjangkakan 1 mata. Bandingkan ramalan itu dengan paparan selepas ujian.'],
+ [1,'Blok kod dan skrip','Blok kod ialah satu arahan berbentuk kepingan. Susunan blok yang bekerjasama dipanggil skrip. Scratch ialah alat untuk membina program menggunakan blok.','Dalam '+name+', pilih blok daripada senarai yang dipanggil palet. Sambungkan blok bendera hijau dengan blok yang menetapkan skor kepada 0.'],
+ [1,'Acara dan penderia','Acara ialah sesuatu yang memulakan tindakan. Blok penderia boleh mendapatkan maklumat daripada pemain.','Tekan bendera hijau untuk memulakan skrip. Blok “tanya dan tunggu” bertanya “'+t.ask+'” dan menunggu pilihan kamu.'],
+ [1,'Pemboleh ubah, syarat dan ulangan','Pemboleh ubah menyimpan nilai yang boleh berubah. Syarat menentukan tindakan. Ulangan menjalankan langkah yang sama beberapa kali.','Pemboleh ubah → Skor bermula pada 0.\nSyarat → Untuk “'+cue+'”, tambah satu mata jika pilihan ialah '+answer+'.\nUlangan → Jalankan tiga pusingan dengan petunjuk masing-masing.'],
+ [1,'Kawalan, gerakan, rupa dan bunyi','Kawalan menentukan bila arahan dijalankan. Gerakan mengubah kedudukan. Rupa mengubah paparan. Bunyi menghasilkan kesan audio.','Dalam '+name+', bayangkan tiga pusingan. Setiap kali '+motion+', watak boleh menyebut skor dalam gelembung teks dan bunyi boleh dimainkan.'],
+ [3,'Ujian permainan','Mainkan permainan untuk menyemak sama ada arahan yang kamu bina berfungsi seperti yang dirancang.','Dalam '+name+', cuba satu pilihan betul dan satu pilihan salah. Semak sama ada mata hanya bertambah untuk pilihan yang betul.']
+ ],[
+ [0,'Pepijat dan penyahpepijatan','Pepijat ialah kesilapan dalam program. Penyahpepijatan bermaksud mencari puncanya, membetulkan kod dan menguji semula.','Jika '+name+' memberi mata untuk semua pilihan, periksa kedudukan blok tambah mata. Betulkan dan uji lagi.'],
+ [1,'Ralat logik','Program berjalan tetapi hasilnya tidak menepati peraturan.','Petunjuk ialah “'+cue+'”. Kamu pilih '+other+' tetapi masih dapat mata. Program sepatutnya menyemak jawapan dahulu.'],
+ [4,'Ralat sintaks','Cara menulis arahan tidak mengikut peraturan bahasa pengaturcaraan. Python ialah satu contoh bahasa pengaturcaraan.','Bayangkan kamu mahu memaparkan nama permainan dalam Python.\nSalah → print("'+name+'"\nBetul → print("'+name+'")\nPerhatikan tanda kurung penutup.'],
+ [4,'Ralat masa larian','Ralat yang berlaku ketika komputer sedang menjalankan arahan.','Dalam '+name+', bayangkan program Python mengira purata skor sebelum sesiapa bermain. Membahagikan jumlah mata dengan 0 pemain menyebabkan ralat.']
+ ],[
+ [0,'Panduan bermain dan pemarkahan','Panduan menerangkan matlamat, kawalan, cara mendapat mata dan cara permainan berakhir.','Tekan Mula. Baca petunjuk dan '+action+'. Setiap pilihan betul memberi satu mata. Selepas tiga pusingan, semak skor.'],
+ [2,'Ujian peranti','Cuba permainan pada alat yang akan digunakan oleh pemain sebenar.','Buka '+name+' pada telefon dan komputer. Bolehkah kamu membaca “'+cue+'” dan memilih '+answer+' pada kedua-duanya?'],
+ [3,'Maklum balas dan penambahbaikan','Maklum balas ialah komen selepas mencuba permainan. Gunakan komen itu untuk membuat perubahan, kemudian uji semula.','Rakan kata label '+answer+' terlalu kecil. Besarkan tulisan dan minta rakan mencuba '+name+' sekali lagi.'],
+ [6,'Analisis data ujian','Bandingkan catatan ujian untuk mengenal pasti perubahan dan masalah yang masih ada.','Dalam contoh ujian '+name+', tiga daripada lima rakan terlepas butang Mula. Selepas butang dibesarkan, hanya seorang terlepas. Masih ada ruang untuk dibaiki.'],
+ [7,'Pelancaran','Pelancaran bermaksud menyediakan versi yang sudah diuji untuk dimainkan oleh orang lain.','Semak panduan, kawalan dan skor '+name+'. Dalam aktiviti ini kamu mencuba versi akhir. Permainan tidak diterbitkan ke internet secara automatik.']
+ ]]}
+function explain38(auto=false){
+ const dialog=$('term38'),list=$('list38'),sample=$('sample38'),reveal=$('reveal38'),done=$('done38'),back=$('back38');
+ if(dialog.open)return;
+ const groups=cards38(),cards=auto?groups[G.level].filter(c=>c[0]===G.step):groups.flat();
+ if(!cards.length)return;
+ const began=Date.now();
+ list.hidden=auto;
+ list.replaceChildren();
+ let idx=0;
+ if(!auto){
+  const group=groups[G.level],selected=guide37.open&&!begin37?group.filter(c=>c[0]<=G.step).at(-1):group[0];
+  idx=cards.indexOf(selected||group[0]);
+  groups.forEach((items,i)=>{const section=document.createElement('optgroup');section.label='Peringkat '+(i+1);items.forEach(c=>section.append(new Option(c[1],cards.indexOf(c))));list.append(section)});
+ }
+ function paint(){
+  const [,title,def,ex]=cards[idx];
+  $('theme38').textContent=TH().emoji+' '+TH().name+'  ·  Kad '+(idx+1)+' / '+cards.length;
+  $('name38').textContent=title;$('def38').textContent=def;
+  sample.textContent=ex;sample.hidden=true;reveal.textContent='Lihat contoh';reveal.setAttribute('aria-expanded','false');
+  list.value=String(idx);back.hidden=!auto||idx===0;
+  done.textContent=!auto?'Tutup kad':idx<cards.length-1?'Kad seterusnya →':'Faham, teruskan';
+  dialog.scrollTop=0;
+ }
+ function finish(){
+  if(!dialog.open)return;
+  if(auto)G.t0+=Date.now()-began;
+  dialog.close();
+ }
+ reveal.onclick=()=>{sample.hidden=!sample.hidden;reveal.textContent=sample.hidden?'Lihat contoh':'Tutup contoh';reveal.setAttribute('aria-expanded',String(!sample.hidden));if(!sample.hidden)dialog.scrollTop=Math.max(0,sample.offsetTop+sample.offsetHeight+85-dialog.clientHeight)};
+ list.onchange=()=>{idx=Number(list.value);paint()};
+ back.onclick=()=>{if(idx>0){idx--;paint();reveal.focus({preventScroll:true})}};
+ done.onclick=()=>{if(auto&&idx+1<cards.length){idx++;paint();reveal.focus({preventScroll:true})}else finish()};
+ dialog.oncancel=e=>{e.preventDefault();finish()};
+ paint();dialog.showModal();reveal.focus({preventScroll:true});dialog.scrollTop=0;
+}
+$('words38').onclick=$('again38').onclick=()=>explain38(false);
 function runStep(){if(ST.resolver){const r=ST.resolver;ST.resolver=null;r(STOPPED)}if(typeof RUN!=="undefined"){RUN.active=false}ST.stop=false;const s=G.steps[G.step];dots();if(!s)return finishLevel();
  const old=$("pbody"),pb=old.cloneNode(false);old.replaceWith(pb);pb.className="";pb.removeAttribute("style");pb.innerHTML="";$("studio").classList.toggle("code",s.type==="code");$("studio").classList.toggle("mini",["quiz","sort","slots","order"].includes(s.type));
  $("choiceBar").hidden=true;$("testRow").hidden=true;$("flagBtn").disabled=true;$("stopBtn").disabled=true;$("flagBtn").classList.remove("on");
  if(w3ok)W3.reset();monitor(0);itemTag(null);$("bubble").hidden=true;
- TASKS[s.type](s,pb);if(["sort","slots","order"].includes(s.type))pb.insertAdjacentHTML("afterbegin",'<p class="tip">ⓘ '+$("briefX").innerHTML+'</p>')}
+ TASKS[s.type](s,pb);explain38(true);if(["sort","slots","order"].includes(s.type))pb.insertAdjacentHTML("afterbegin",'<p class="tip">ⓘ '+$("briefX").innerHTML+'</p>')}
 function nextStep(){G.step++;runStep()}
 $("sBack").onclick=async()=>{sfx.tap();const ok=await showFB({icon:"🚪",title:"Keluar daripada peringkat ini?",html:"<p>Kemajuan peringkat ini tidak akan disimpan.</p>",btn:"Ya, keluar ke peta",btn2:"Teruskan bermain"});if(ok){stageStop();RUN.stop=true;openMap()}};
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&AC)AC.suspend&&AC.suspend();else if(AC&&soundOn)AC.resume&&AC.resume()});
@@ -5454,7 +5550,7 @@ const LEVELS=[
    buckets:[{n:"Perkakasan",s:"Boleh disentuh",c:"#2fb35a"},{n:"Perisian",s:"Program atau aplikasi",c:"#7b5cff"}],
    cards:[["🖱️","Tetikus",0],["📱","Skrin sentuh",0],["⌨️","Papan kekunci",0],["🔊","Pembesar suara",0],["🧩","Scratch",1],["🌐","Pelayar web",1],["🎮","Aplikasi permainan",1]],
    ex:"Tetikus, skrin sentuh dan papan kekunci ialah <b>perkakasan</b>. Scratch ialah <b>perisian</b> yang boleh digunakan untuk membina permainan."},
-  {type:"quiz",title:"Menonton vs bermain",q:"Mengapa menonton rakaman permainan berbeza daripada memainkannya?",
+  {type:"quiz",title:"Menonton atau bermain?",q:"Mengapa menonton rakaman permainan berbeza daripada memainkannya?",
    opts:["Semasa bermain, permainan memberi respons kepada tindakan (input) kita","Rakaman permainan lebih berwarna dan gambarnya lebih jelas","Rakaman tidak mempunyai bunyi atau muzik latar","Permainan sentiasa lebih pendek daripada rakaman yang ditonton di internet"],a:0,
    ex:"Rakaman hanya ditonton. Permainan <b>interaktif</b> menerima input pemain dan memberi respons yang berbeza mengikut pilihan pemain."},
   {type:"quiz",title:"Apakah prosesnya?",q:"Pemain mengetik "+t.targets[1].n+" dan skor bertambah. Apakah <b>proses</b> yang berlaku di antaranya?",
@@ -5482,7 +5578,7 @@ const LEVELS=[
    slots:[{fixed:1,shape:"oval",x:32,y:2,w:36,h:7,text:"Mula",style:"background:#e3f8e9;border-color:#4cbf6b"},{id:"terima",x:18,y:15,w:64,h:8,ph:"?"},{id:"soal",shape:"dia",x:22,y:29,w:56,h:17,ph:"?"},{id:"tambah",x:2,y:54,w:42,h:9,ph:"Ya → ?"},{id:"kekal",x:56,y:54,w:42,h:9,ph:"Tidak → ?"},{id:"papar",x:18,y:72,w:64,h:8,ph:"?"},{fixed:1,shape:"oval",x:32,y:89,w:36,h:7,text:"Tamat",style:"background:#ffe9ec;border-color:#ff5d6c"}],
    pieces:[{id:"terima",text:"Terima pilihan pemain"},{id:"soal",text:"Pilihan betul?",shape:"dia"},{id:"tambah",text:"Tambah 1 mata"},{id:"kekal",text:"Kekalkan skor"},{id:"papar",text:"Paparkan skor"},{text:"Tambah 2 mata"},{text:"Padam semua skor"}],
    ex:"Berlian <b>Pilihan betul?</b> mempunyai dua cabang. <b>Ya</b>: tambah 1 mata. <b>Tidak</b>: kekalkan skor. Kedua-duanya menuju ke <b>Paparkan skor</b>."},
-  {type:"order",title:"Susun pseudokod",q:"Ketik baris pseudokod mengikut urutan yang betul.",bt:"Pseudokod",
+  {type:"order",title:"Susun pseudokod",q:"Pilih satu baris pada satu masa. Susun arahan dari mula hingga skor dipaparkan.",bt:"Pseudokod",
    lines:["Tetapkan skor kepada 0","Ulang untuk 3 "+t.iw+":","    Baca pilihan pemain","    Jika pilihan betul, tambah 1 mata","    Paparkan skor"],
    ex:"Skor ditetapkan kepada 0 <b>sekali</b> pada permulaan. Tiga langkah dalam ulangan berlaku pada <b>setiap pusingan</b>. Anda akan menukar pseudokod ini kepada blok kod dalam Peringkat 3!"},
   {type:"quiz",title:"UI atau UX?",q:"Butang Mula ialah sebahagian UI. Mudah atau sukarnya pemain <b>mencari</b> butang itu ialah sebahagian…",
