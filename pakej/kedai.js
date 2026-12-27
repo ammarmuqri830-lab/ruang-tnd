@@ -95,6 +95,7 @@
       host.hidden = false;
       document.getElementById('ebookNav').hidden = false;
       if (location.hash === '#ebook') host.scrollIntoView();
+      if (location.hash === '#peta-sp') document.getElementById('peta-sp')?.scrollIntoView({behavior:'instant'});
     }
     const promo = current < end, price = promo ? 49 : 99;
     const phase = waiting ? 'waiting' : promo ? 'launch' : 'regular';
