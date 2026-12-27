@@ -106,7 +106,6 @@
       find('.time span').innerHTML = 'Mula · ' + stampMY(start) + '<br>Tamat · ' + stampMY(end);
       lastPrice = price;
       root.querySelectorAll('[data-price]').forEach(el => el.textContent = 'RM' + price);
-      find('.time span').textContent = promo ? find('.time span').textContent : '';
       time.hidden = find('#offer').hidden = !promo;
       updateOrder();
     }
@@ -114,7 +113,7 @@
     const s = Math.ceil(((waiting ? start : end)-current)/1000);
     find('.time label').textContent = waiting ? 'Jualan dibuka dalam' : 'Promosi tamat dalam';
     const two = x => String(Math.floor(x)%60).padStart(2,'0');
-    find('[role=timer]').textContent = Math.floor(s/86400)+' hari '+String(Math.floor(s/3600)%24).padStart(2,'0')+' jam '+two(s/60)+' min '+two(s)+' saat';
+    find('[role=timer]').textContent = (s>=86400 ? Math.floor(s/86400)+' hari ' : '')+String(Math.floor(s/3600)%24).padStart(2,'0')+' jam '+two(s/60)+' min '+two(s)+' saat';
   }
   find('.wa').addEventListener('click', event => {
     const previous = lastPrice;
