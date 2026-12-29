@@ -6008,6 +6008,8 @@ if(!find('liteBtn')){
 #login .solo22,#login summary{cursor:pointer;color:inherit;font:inherit;font-weight:700;font-size:14px;background:transparent;border:0;padding:7px 0;text-decoration:underline;width:auto;min-height:32px}
 #login details{font-size:14px;line-height:1.5;text-align:left}
 #login #loginBtn{margin:6px auto!important}
+body:has(#login.on) #soundBtn{top:calc(10px + env(safe-area-inset-top));bottom:auto}
+@media(max-width:340px){#login .tndTools{padding-right:48px}}
 </style>
 <script>
 (()=>{
