@@ -12,7 +12,7 @@
 <div class="time" hidden><label></label><b role="timer"></b><span></span></div>
 <div class="actions"><button class="cta" id="choose">Pilih e-buku dari RM15 ↓</button><button class="play" type="button">▶　Tonton demo</button></div><a class="ask27 top27" target="_blank" rel="noopener noreferrer" href="https://wa.me/60175921943?text=Salam%20Cikgu%20Ammar%2C%20saya%20ingin%20bertanya%20tentang%20pakej%20TnD%202027.%20Soalan%20saya%3A%20">Tanya Cikgu Ammar di WhatsApp ↗</a></div>
 <div class="shelf"><h2>4 edisi guru, 3 edisi murid</h2><div class="books"><button type="button"><div class="covers"><img loading="lazy" width="520" height="736" style="height:auto" alt="Penyiasat Muda edisi guru" src="/pakej/media/1G.webp"><img loading="lazy" width="520" height="736" style="height:auto" alt="Penyiasat Muda edisi murid" src="/pakej/media/1M.webp"></div><strong>Penyiasat Muda</strong><span>Guru + Murid ⤢</span></button>
-<button type="button"><div class="covers"><img loading="lazy" width="520" height="736" style="height:auto" alt="Promo Saji edisi guru" src="/pakej/media/2G.webp"><img loading="lazy" width="520" height="736" style="height:auto" alt="Promo Saji edisi murid" src="/pakej/media/2M.webp"></div><strong>Promo Saji</strong><span>Guru + Murid ⤢</span></button>
+<button type="button"><div class="covers"><img loading="lazy" width="520" height="736" style="height:auto" alt="Promo Saji edisi guru" src="/pakej/media/2G.webp"><img loading="lazy" width="520" height="736" style="height:auto" alt="Promo Saji edisi murid" src="/pakej/media/2M.webp"></div><strong>Promo Saji</strong><span>Guru + Murid · 5 poster ⤢</span></button>
 <button type="button"><div class="covers"><img loading="lazy" width="520" height="736" style="height:auto" alt="Adiwira Digital edisi guru" src="/pakej/media/3G.webp"><img loading="lazy" width="520" height="736" style="height:auto" alt="Adiwira Digital edisi murid" src="/pakej/media/3M.webp"></div><strong>Adiwira Digital</strong><span>Guru + Murid ⤢</span></button>
 <button type="button"><div class="covers"><img loading="lazy" width="520" height="736" style="height:auto" alt="Mission X edisi guru" src="/pakej/media/4G.webp"></div><strong>Mission X</strong><span>Bonus eksklusif ⤢</span></button></div></div>
 <h2 style="margin-left:5%">Bonus pakej lengkap sahaja</h2><div class="bonus"><div><b>15</b>permainan mini</div><div><b>20</b>aktiviti PAK21</div><div><b>135</b>soalan berserta skema</div><div><b>Excel PBD</b>50 murid setiap kelas</div></div>
@@ -177,7 +177,13 @@
     d.append(h);
     index27[i].split('|').forEach((title,k)=>{
       const p=document.createElement('p');p.textContent=(i+1)+'.'+(k+1)+'  '+title;d.append(p);
-    });find('#toc27').append(d);
+    });
+      if(i===1){
+        const info=document.createElement('p');
+        info.textContent='Galeri dalam kedua-dua edisi • 5 contoh poster promosi makanan, 3 label untuk digunting, papan cerita video 15 saat, templat boleh taip dan rubrik 10 markah.';
+        d.append(info);
+      }
+      find('#toc27').append(d);
   });
 
   sync();
