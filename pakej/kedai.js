@@ -3,7 +3,7 @@
   const host = document.getElementById('ebook');
   if (!host || host.shadowRoot) return;
   const root = host.attachShadow({mode:'open'});
-  root.innerHTML = `<link rel="stylesheet" href="/pakej/kedai.css">
+  root.innerHTML = `<link rel="stylesheet" href="/pakej/kedai.css?v=g03">
 <section id="pakej">
 <div class="hero"><div class="tag">TEKNOLOGI DAN DIGITAL　 /　 TINGKATAN 1</div>
 <h1>Pakej TnD <em>2027</em></h1>
@@ -16,7 +16,12 @@
 <button type="button"><div class="covers"><img loading="lazy" width="520" height="736" style="height:auto" alt="Adiwira Digital edisi guru" src="/pakej/media/3G.webp"><img loading="lazy" width="520" height="736" style="height:auto" alt="Adiwira Digital edisi murid" src="/pakej/media/3M.webp"></div><strong>Adiwira Digital</strong><span>Guru + Murid ⤢</span></button>
 <button type="button"><div class="covers"><img loading="lazy" width="520" height="736" style="height:auto" alt="Mission X edisi guru" src="/pakej/media/4G.webp"></div><strong>Mission X</strong><span>Bonus eksklusif ⤢</span></button></div></div>
 <h2 style="margin-left:5%">Bonus pakej lengkap sahaja</h2><div class="bonus"><div><b>15</b>permainan mini</div><div><b>20</b>aktiviti PAK21</div><div><b>135</b>soalan berserta skema</div><div><b>Excel PBD</b>50 murid setiap kelas</div></div>
-<div class="extra27"><h2>Pratonton bahan</h2>
+<div class="extra27 baru27"><h2>Kemas kini edisi guru</h2><p>7 e-buku, 644 halaman. Empat edisi guru kini dilengkapi panduan pelaksanaan projek, contoh aktiviti dan bahan sokongan.</p>
+<div class="kad27"><section><small>BUKU 01 · 93 HALAMAN</small><h3>Penyiasat Muda</h3><ul><li>Sembilan misi baik pulih dengan panduan 60 minit</li><li>Analisis aset dalam Excel</li><li>Templat laporan dalam Word</li></ul></section>
+<section><small>BUKU 02 · 90 HALAMAN</small><h3>Promo Saji</h3><ul><li>Contoh aktiviti hidangan dan kiraan kos</li><li>Ujian iklan dengan rekod Excel</li><li>5 contoh poster dan 3 label</li></ul></section>
+<section><small>BUKU 03 · 82 HALAMAN</small><h3>Adiwira Digital</h3><ul><li>Projek Scratch dari kosong hingga pelancaran</li><li>Lima permainan dan aktiviti interaktif</li><li>Panduan membuka permainan secara bergambar</li></ul></section>
+<section><small>BONUS PAKEJ LENGKAP · 172 HALAMAN</small><h3>Mission X</h3><ul><li>Cabaran Tiga Stesen dengan kad cetak dan jawapan</li><li>Bank soalan KBAT dan aktiviti PAK21</li><li>Kit pengurusan projek dan Excel PBD 50 SP</li></ul></section></div>
+<p>Bahan sokongan bebas dan bukan penerbitan rasmi KPM.</p></div><div class="extra27"><h2>Pratonton bahan</h2>
 <div class="samples27"><button data-page="1G"><img loading="lazy" alt="" src="/pakej/media/contoh1G.webp">Panduan guru ↗</button><button data-page="1M"><img loading="lazy" alt="" src="/pakej/media/contoh1M.webp">Latihan murid ↗</button></div>
 <button id="game27">Tonton permainan Jejak Bintang ▶</button>
 <details><summary>Pratonton Excel PBD · Simulasi</summary><p>Simulasi ini menunjukkan cara tab Kelas mengira liputan semakan seorang murid rekaan. Pilih status satu SP untuk melihat kesannya pada liputan semakan.</p>
@@ -34,7 +39,8 @@
 <details><summary>Adakah saya akan menerima buku bercetak?</summary><p>Anda menerima bahan digital. Anda boleh mencetak bahan untuk kelas sendiri. Fail digital untuk kegunaan pembeli sahaja dan tidak boleh diedarkan atau dijual semula.</p></details>
 <details><summary>Bagaimana saya membayar dan menerima fail?</summary><p>Tempahan dan pertanyaan dibuat melalui WhatsApp Cikgu Ammar. Sahkan kaedah bayaran, sebarang caj dan penghantaran sebelum membayar. Laman ini tidak memproses bayaran atau menghantar fail secara automatik.</p></details>
 <details><summary>Adakah bayaran sekali sahaja?</summary><p>Harga yang dipaparkan ialah harga bagi pilihan tempahan anda. Tiada langganan automatik melalui laman ini. Sahkan terma bayaran dengan Cikgu Ammar di WhatsApp.</p></details>
-<details><summary>Bolehkah saya menggunakan telefon?</summary><p>Ya. Untuk pakej lengkap, ekstrak ZIP dahulu dan buka MULA.html. Gunakan pembaca PDF yang menyokong borang untuk menyimpan jawapan. Komputer disyorkan untuk aktiviti interaktif dan Microsoft Excel.</p></details>
+<details><summary>Bolehkah saya menggunakan telefon?</summary><p>Ya. E-buku PDF boleh dibuka terus pada telefon tanpa mengekstrak ZIP. Gunakan pembaca PDF yang menyokong borang untuk menyimpan jawapan. Komputer disyorkan untuk aktiviti interaktif dan Microsoft Excel.</p></details>
+<details><summary>Apakah yang ada dalam fail ZIP?</summary><p>Setiap pembelian disertakan ZIP dengan salinan e-buku dan halaman pelancar MULA.html. Bahan tambahan bergantung pada edisi: Excel, Word atau projek Scratch untuk edisi guru, dan permainan interaktif untuk Buku 03. Edisi murid Buku 01 dan Buku 02 mengandungi e-buku sahaja. Pautan ZIP dibuka dengan akaun Google yang menggunakan e-mel pembelian anda.</p></details>
 <details><summary>Perlukah saya sentiasa dalam talian?</summary><p>PDF yang telah disimpan boleh dibaca tanpa internet. Pautan web, peta 50 SP dan WhatsApp memerlukan internet.</p></details>
 <details><summary>Adakah Mission X dijual berasingan?</summary><p>Buku 04 ialah bonus edisi guru untuk pakej lengkap sahaja. Pilihan RM15 dan RM30 meliputi Buku 01 hingga 03.</p></details>
 <h2>Kenali Cikgu Ammar</h2><p>Ammar Muqri (Cikgu Ammar) membangunkan Ruang TnD untuk membantu guru merancang PdP dan murid Tingkatan 1 meneroka teknologi melalui tiga projek. Nota dan latihan disusun dengan merujuk Dokumen Kurikulum Teknologi dan Digital Tingkatan 1 terbitan KPM.</p><p>Ruang TnD ialah inisiatif pendidikan bebas. Untuk menyemak padanan unit dengan standard pembelajaran, lihat peta 50 SP di bawah.</p><a class="ask27" target="_blank" rel="noopener noreferrer" href="https://wa.me/60175921943?text=Salam%20Cikgu%20Ammar%2C%20saya%20ingin%20bertanya%20tentang%20pakej%20TnD%202027.%20Soalan%20saya%3A%20">Tanya Cikgu Ammar di WhatsApp ↗</a></div></section>
@@ -183,6 +189,9 @@
         info.textContent='Galeri dalam kedua-dua edisi • 5 contoh poster promosi makanan, 3 label untuk digunting, papan cerita video 15 saat, templat boleh taip dan rubrik 10 markah.';
         d.append(info);
       }
+      const isi27=document.createElement('p');
+      isi27.textContent=['Edisi Guru 93 halaman • Edisi Murid 66 halaman','Edisi Guru 90 halaman • Edisi Murid 75 halaman','Edisi Guru 82 halaman • Edisi Murid 66 halaman','Edisi Guru 172 halaman'][i];
+      h.after(isi27);
       find('#toc27').append(d);
   });
 
